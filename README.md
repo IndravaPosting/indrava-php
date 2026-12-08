@@ -1,0 +1,61 @@
+# indrava-php
+
+[![CI](https://github.com/IndravaPosting/indrava-php/actions/workflows/ci.yml/badge.svg)](https://github.com/IndravaPosting/indrava-php/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+The PHP client for [Indrava](https://indrava.net), the social media scheduler. It covers every operation of the
+public API (270 of them, generated from [`openapi.json`](openapi.json)), needs only `ext-curl` and `ext-json`, and
+runs on PHP 8.1 and newer.
+
+## Install
+
+```sh
+composer require indrava/indrava-php
+```
+
+## Quickstart
+
+Make an API key under **Developers** in the app, then:
+
+```php
+$client = new Indrava\Client(); // reads INDRAVA_API_KEY
+
+foreach ($client->channels->list() as $channel) {
+    echo "{$channel['id']} {$channel['name']}\n";
+}
+
+$post = $client->posts->save([
+    'action' => 'schedule',
+    'scheduledAt' => '2027-01-05T09:00:00Z',
+    'parts' => [['text' => 'Hello from PHP']],
+    'targets' => [['channelId' => 'ch_...']],
+], ['idempotencyKey' => 'my-retry-safe-key']);
+```
+
+More in [`examples/`](examples): list channels, schedule a post with an uploaded image, page through posts.
+
+## How it works
+
+- `$client->group->method([...])` for every operation; `$client->call('posts.get', ['id' => '...'])` by id.
+  The input is one flat array: path parameters, query parameters and body fields together. Answers are decoded JSON arrays.
+- Auth: a bearer token, an organization API key or an OAuth token. Pass it, or set `INDRAVA_API_KEY`.
+  Scheduling and publishing need the `posts:publish` scope; without it a key saves drafts.
+- Base URL: `new Client(baseUrl: 'https://...')` or `INDRAVA_BASE_URL`; the default is `https://api.indrava.net`.
+- Errors: a non-2xx answer throws `Indrava\IndravaException` with `status`, `body`, `errorCode()`, `data()` and `retryAfter`.
+- Retries: a 429 is retried up to `maxRetries` (default 2) after the `Retry-After` seconds.
+- Paging: `$client->pages('posts.list', ['limit' => 100])` yields every item, following `cursor`.
+- Uploads: `$client->upload($bytes, 'photo.png', 'image/png')` returns the media item; use its `id` in `mediaIds`.
+- Transport: curl by default. Pass `transport:` an `Indrava\Transport`, or `new Indrava\Psr18Transport($client, $requestFactory, $streamFactory)` to use any PSR-18 client.
+
+## Development
+
+```sh
+composer install && vendor/bin/phpunit
+python3 scripts/generate.py   # regenerate src/Operations.php and src/Resources.php after changing openapi.json
+```
+
+## Links
+
+- Docs: <https://indrava.forumulate.com>
+- Other SDKs and tools: <https://github.com/IndravaPosting>
+- Security: see [SECURITY.md](SECURITY.md)
