@@ -166,6 +166,31 @@ final class ClientTest extends TestCase
         $this->assertSame([2.0], $slept);
     }
 
+    public function testMatchChannels(): void
+    {
+        $chs = [
+            ['id' => 'c1', 'name' => 'Crossly', 'provider' => 'instagram', 'handle' => 'crosslycommerce'],
+            ['id' => 'c2', 'name' => 'Crossly', 'provider' => 'tiktok', 'handle' => null],
+        ];
+        $sets = [['name' => 'Launch', 'channelIds' => ['c2']]];
+        $this->assertSame(['c1'], Client::matchChannels('@crosslycommerce', $chs, $sets));
+        $this->assertSame(['c2'], Client::matchChannels('tiktok', $chs, $sets));
+        $this->assertSame(['c2'], Client::matchChannels('launch', $chs, $sets));
+        $this->assertSame(['c1', 'c2'], Client::matchChannels('all', $chs, $sets));
+        $this->expectExceptionMessageMatches('/matches 2/');
+        Client::matchChannels('crossly', $chs, $sets);
+    }
+
+    public function testResolveChannels(): void
+    {
+        $t = new FakeTransport([
+            self::ok([['id' => 'c1', 'name' => 'A', 'provider' => 'x', 'handle' => 'a']]),
+            self::ok([['id' => 's', 'name' => 'S', 'channelIds' => ['c1']]]),
+        ]);
+        $this->assertSame(['c1'], $this->client($t)->resolveChannels(['x', 'S', '@a']));
+        $this->assertStringContainsString('status=active', $t->seen[0]['url']);
+    }
+
     public function testWaitForMediaWaitsOut404(): void
     {
         $t = new FakeTransport([['status' => 404, 'body' => '{}'], self::ok(['id' => 'm1'])]);

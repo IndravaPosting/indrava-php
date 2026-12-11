@@ -1658,6 +1658,32 @@ final class ChannelSets
     }
 }
 
+/** Operations of `channelTemplates`. Each takes the flat input (path, query and body fields together). */
+final class ChannelTemplates
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Get a channel's post template (`GET /channels/{channelId}/template`) */
+    public function get(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('channelTemplates.get', $input, $options);
+    }
+
+    /** Remove a channel's post template (`DELETE /channels/{channelId}/template`) */
+    public function remove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('channelTemplates.remove', $input, $options);
+    }
+
+    /** Set a channel's post template (`PUT /channels/{channelId}/template`) */
+    public function save(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('channelTemplates.save', $input, $options);
+    }
+}
+
 /** Operations of `channels`. Each takes the flat input (path, query and body fields together). */
 final class Channels
 {
@@ -3139,6 +3165,26 @@ final class Limits
     public function channel(array $input = [], array $options = []): mixed
     {
         return $this->client->call('limits.channel', $input, $options);
+    }
+}
+
+/** Operations of `linkDns`. Each takes the flat input (path, query and body fields together). */
+final class LinkDns
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Add a domain's DNS records through a Cloudflare API token, then verify (`POST /links/domains/{host}/dns/cloudflare`) */
+    public function cloudflare(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('linkDns.cloudflare', $input, $options);
+    }
+
+    /** A Domain Connect link that adds a domain's DNS records (`GET /links/domains/{host}/dns/domain-connect`) */
+    public function domainConnect(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('linkDns.domainConnect', $input, $options);
     }
 }
 
@@ -4862,6 +4908,7 @@ trait Groups
     public readonly Campaigns $campaigns;
     public readonly ChannelMove $channelMove;
     public readonly ChannelSets $channelSets;
+    public readonly ChannelTemplates $channelTemplates;
     public readonly Channels $channels;
     public readonly Clients $clients;
     public readonly Comments $comments;
@@ -4887,6 +4934,7 @@ trait Groups
     public readonly Info $info;
     public readonly Knowledge $knowledge;
     public readonly Limits $limits;
+    public readonly LinkDns $linkDns;
     public readonly Links $links;
     public readonly Listening $listening;
     public readonly Lists $lists;
@@ -4952,6 +5000,7 @@ trait Groups
         $this->campaigns = new Campaigns($this);
         $this->channelMove = new ChannelMove($this);
         $this->channelSets = new ChannelSets($this);
+        $this->channelTemplates = new ChannelTemplates($this);
         $this->channels = new Channels($this);
         $this->clients = new Clients($this);
         $this->comments = new Comments($this);
@@ -4977,6 +5026,7 @@ trait Groups
         $this->info = new Info($this);
         $this->knowledge = new Knowledge($this);
         $this->limits = new Limits($this);
+        $this->linkDns = new LinkDns($this);
         $this->links = new Links($this);
         $this->listening = new Listening($this);
         $this->lists = new Lists($this);

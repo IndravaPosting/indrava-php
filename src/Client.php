@@ -12,7 +12,7 @@ final class Client
 {
     use Resources\Groups;
 
-    public const VERSION = '0.2.2';
+    public const VERSION = '0.2.3';
 
     private readonly string $apiKey;
     private readonly string $baseUrl;
@@ -266,6 +266,70 @@ final class Client
                 || (($p['status'] ?? null) === 'draft' && !empty($p['draftProblem']));
             return $settled ? $p : null;
         }, $timeout, $interval);
+    }
+
+    /**
+     * Channel ids for one word as the CLI's `--channel` takes it: an id, `all`, a channel set's name
+     * (all its channels), or one channel by platform (`instagram`), `@handle` or name.
+     *
+     * @param list<array<string, mixed>> $channels
+     * @param list<array<string, mixed>> $sets
+     * @return list<string>
+     * @throws \InvalidArgumentException when the word matches several channels (or none), listing them
+     */
+    public static function matchChannels(string $word, array $channels, array $sets): array
+    {
+        $same = static fn (mixed $a, string $b): bool => is_string($a) && $a !== ''
+            && strtolower(preg_replace('/^@/', '', $a)) === strtolower(preg_replace('/^@/', '', $b));
+        if ($word === 'all') {
+            return array_map(static fn (array $c): string => $c['id'], $channels);
+        }
+        foreach ($channels as $c) {
+            if ($c['id'] === $word) {
+                return [$word];
+            }
+        }
+        foreach ($sets as $x) {
+            if ($same($x['name'] ?? null, $word)) {
+                return $x['channelIds'];
+            }
+        }
+        $pick = static fn (callable $ok): array => array_values(array_filter($channels, $ok));
+        if (str_starts_with($word, '@')) {
+            $found = $pick(static fn (array $c): bool => $same($c['handle'] ?? null, $word));
+        } else {
+            $found = $pick(static fn (array $c): bool => ($c['provider'] ?? null) === $word)
+                ?: $pick(static fn (array $c): bool => $same($c['name'] ?? null, $word) || $same($c['handle'] ?? null, $word));
+        }
+        if (count($found) === 1) {
+            return [$found[0]['id']];
+        }
+        if (!$found) {
+            throw new \InvalidArgumentException("No channel matches \"$word\"");
+        }
+        $listed = implode(', ', array_map(static fn (array $c): string => "{$c['id']} ({$c['provider']} {$c['name']})", $found));
+        throw new \InvalidArgumentException("\"$word\" matches " . count($found) . " channels: $listed");
+    }
+
+    /**
+     * Channel ids for words as `matchChannels` takes them, without duplicates.
+     *
+     * @param list<string> $words
+     * @return list<string>
+     */
+    public function resolveChannels(array $words): array
+    {
+        $channels = $this->call('channels.list', ['status' => 'active']);
+        try {
+            $sets = $this->call('channelSets.list');
+        } catch (IndravaException) {
+            $sets = [];
+        }
+        $ids = [];
+        foreach ($words as $w) {
+            array_push($ids, ...self::matchChannels($w, $channels, $sets));
+        }
+        return array_values(array_unique($ids));
     }
 
     private function waitFor(string $what, callable $poll, float $timeout, float $wait): mixed
