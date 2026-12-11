@@ -12,7 +12,7 @@ final class Client
 {
     use Resources\Groups;
 
-    public const VERSION = '0.2.3';
+    public const VERSION = '0.2.4';
 
     private readonly string $apiKey;
     private readonly string $baseUrl;

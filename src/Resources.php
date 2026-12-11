@@ -1671,6 +1671,18 @@ final class ChannelTemplates
         return $this->client->call('channelTemplates.get', $input, $options);
     }
 
+    /** List every channel's post template (`GET /channels/templates`) */
+    public function list(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('channelTemplates.list', $input, $options);
+    }
+
+    /** Change part of a channel's post template (`PATCH /channels/{channelId}/template`) */
+    public function patch(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('channelTemplates.patch', $input, $options);
+    }
+
     /** Remove a channel's post template (`DELETE /channels/{channelId}/template`) */
     public function remove(array $input = [], array $options = []): mixed
     {
@@ -1681,6 +1693,12 @@ final class ChannelTemplates
     public function save(array $input = [], array $options = []): mixed
     {
         return $this->client->call('channelTemplates.save', $input, $options);
+    }
+
+    /** Set the post template of many channels (`PUT /channels/templates`) */
+    public function saveMany(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('channelTemplates.saveMany', $input, $options);
     }
 }
 
@@ -3201,6 +3219,12 @@ final class Links
         return $this->client->call('links.addDomain', $input, $options);
     }
 
+    /** Apply a link preset (`POST /links/presets/{name}/apply`) */
+    public function applyPreset(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('links.applyPreset', $input, $options);
+    }
+
     /** Connect a shortener account (`POST /links/shorteners`) */
     public function connectShortener(array $input = [], array $options = []): mixed
     {
@@ -3225,6 +3249,12 @@ final class Links
         return $this->client->call('links.list', $input, $options);
     }
 
+    /** List the link presets (`GET /links/presets`) */
+    public function presets(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('links.presets', $input, $options);
+    }
+
     /** Delete a short link (`DELETE /links/{id}`) */
     public function remove(array $input = [], array $options = []): mixed
     {
@@ -3243,6 +3273,12 @@ final class Links
         return $this->client->call('links.removeShortener', $input, $options);
     }
 
+    /** The UTM tags one channel's links would get (`GET /links/utm/resolve`) */
+    public function resolveUtm(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('links.resolveUtm', $input, $options);
+    }
+
     /** Choose the shortener one channel's links go through (`PUT /links/channels/{channelId}/shortener`) */
     public function setChannelShortener(array $input = [], array $options = []): mixed
     {
@@ -3253,6 +3289,12 @@ final class Links
     public function setChannelUtm(array $input = [], array $options = []): mixed
     {
         return $this->client->call('links.setChannelUtm', $input, $options);
+    }
+
+    /** Set the UTM template of many channels (`PUT /links/channels/utm`) */
+    public function setManyChannelUtm(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('links.setManyChannelUtm', $input, $options);
     }
 
     /** Link settings: shortening, UTM templates, shorteners and custom domains (`GET /links/settings`) */
