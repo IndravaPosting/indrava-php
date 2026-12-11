@@ -12,7 +12,7 @@ final class Client
 {
     use Resources\Groups;
 
-    public const VERSION = '0.2.5';
+    public const VERSION = '0.2.6';
 
     private readonly string $apiKey;
     private readonly string $baseUrl;
@@ -269,7 +269,8 @@ final class Client
     }
 
     /**
-     * Channel ids for one word as the CLI's `--channel` takes it: an id, `all`, a channel set's name
+     * Channel ids for one word as the CLI's `--channel` takes it: an id, `all` (every channel but
+     * partner/broadcast ones), `all+broadcast` (those too), a channel set's name
      * (all its channels), or one channel by platform (`instagram`), `@handle` or name.
      *
      * @param list<array<string, mixed>> $channels
@@ -320,6 +321,8 @@ final class Client
 
     /**
      * Channel ids for words as `matchChannels` takes them, without duplicates.
+     * Only ids come back: when the words were anything but `all` alone, add `'includeBroadcast' => true`
+     * to the post, or the API answers 400 `broadcast_not_confirmed` for a partner channel.
      *
      * @param list<string> $words
      * @return list<string>
