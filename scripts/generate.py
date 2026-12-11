@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates src/Operations.php and src/Resources.php from openapi.json. Standard library only.
+"""Generates src/Operations.php, src/Resources.php and src/WebhookEvents.php from openapi.json. Standard library only.
 
     python3 scripts/generate.py
 """
@@ -62,4 +62,49 @@ for g in groups:
     out += f"        $this->{g} = new {g[:1].upper() + g[1:]}($this);\n"
 out += "    }\n}\n"
 (ROOT / "src" / "Resources.php").write_text(out)
-print(f"{len(ops)} operations, {len(groups)} groups")
+
+schemas = spec["components"]["schemas"]
+types = schemas["WebhookEventType"]["enum"]
+
+
+def pascal(t):
+    return "".join(w[:1].upper() + w[1:] for w in re.split(r"[._]", t))
+
+
+def shape(s):
+    """PHPStan/Psalm type of a JSON Schema."""
+    if "$ref" in s:
+        return shape(schemas[s["$ref"].split("/")[-1]])
+    if "const" in s:
+        return php(s["const"]) if isinstance(s["const"], str) else json.dumps(s["const"])
+    if "enum" in s:
+        return "|".join(php(v) if isinstance(v, str) else json.dumps(v) for v in s["enum"])
+    t = s.get("type")
+    if isinstance(t, list):
+        return "|".join(shape({**s, "type": x}) for x in t)
+    if t == "object":
+        req = s.get("required", [])
+        props = s.get("properties")
+        if not props:
+            return "array<string, mixed>"
+        return "array{" + ", ".join(f"{k}{'' if k in req else '?'}: {shape(v)}" for k, v in props.items()) + "}"
+    if t == "array":
+        return f"list<{shape(s.get('items', {}))}>"
+    return {"string": "string", "number": "int|float", "integer": "int", "boolean": "bool", "null": "null"}.get(t, "mixed")
+
+
+def const(t):
+    return re.sub(r"[^A-Z0-9]+", "_", t.upper())
+
+
+aliases = "".join(f" * @phpstan-type {pascal(t)}Data {shape(schemas[pascal(t) + 'Data'])}\n" for t in types)
+consts = "".join(
+    f"\n    /** {doc(schemas[pascal(t) + 'Event'].get('description', t))} Data: {pascal(t)}Data. */\n    public const {const(t)} = {php(t)};\n" for t in types
+)
+(ROOT / "src" / "WebhookEvents.php").write_text(
+    head + "namespace Indrava;\n\n/**\n * Every webhook event type. Each delivery is an envelope\n"
+    " * array{id: string, type: string, timestamp: string, organization_id: string, data: array<string, mixed>}\n"
+    " * whose data has the shape named after its type:\n *\n" + aliases + " */\nfinal class WebhookEvents\n{"
+    + consts + "\n    public const ALL = [\n" + "".join(f"        self::{const(t)},\n" for t in types) + "    ];\n}\n"
+)
+print(f"{len(ops)} operations, {len(groups)} groups, {len(types)} webhook events")

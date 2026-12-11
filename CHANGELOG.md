@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 (2026-12-11)
+
+- Typed webhook events: `WebhookEvents` names every event type (`WebhookEvents::POST_PUBLISHED`, `ALL`)
+  and documents each event's `data` as a PHPStan/Psalm array shape (`@phpstan-import-type`).
+- `Webhook::verify($rawBody, $headers, $secret)`: checks the signature and age of a delivery and returns the event.
+
 ## 0.2.1
 
 - `GET /links/domains/{host}/setup`: the setup snippets for a short-link domain (proxy or redirect).

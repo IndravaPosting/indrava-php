@@ -34,6 +34,23 @@ $post = $client->posts->save([
 
 More in [`examples/`](examples): list channels, schedule a post with an uploaded image, page through posts.
 
+## Webhooks
+
+Verify a delivery with the raw body, the request headers and the endpoint's signing secret. It throws
+`\UnexpectedValueException` when the signature does not match or the delivery is older than 5 minutes.
+
+```php
+use Indrava\Webhook;
+use Indrava\WebhookEvents;
+
+$event = Webhook::verify(file_get_contents('php://input'), getallheaders(), getenv('INDRAVA_WEBHOOK_SECRET'));
+if ($event['type'] === WebhookEvents::POST_PUBLISHED) {
+    $postId = $event['data']['postId'];
+}
+```
+
+`WebhookEvents` lists every event type and the shape of each event's `data`.
+
 ## How it works
 
 - `$client->group->method([...])` for every operation; `$client->call('posts.get', ['id' => '...'])` by id.
