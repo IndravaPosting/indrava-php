@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 The PHP client for [Indrava](https://indrava.net), the social media scheduler. It covers every operation of the
-public API (270 of them, generated from [`openapi.json`](openapi.json)), needs only `ext-curl` and `ext-json`, and
+public API (686 of them, generated from [`openapi.json`](openapi.json)), needs only `ext-curl` and `ext-json`, and
 runs on PHP 8.1 and newer.
 
 ## Install
@@ -43,8 +43,10 @@ More in [`examples/`](examples): list channels, schedule a post with an uploaded
 - Base URL: `new Client(baseUrl: 'https://...')` or `INDRAVA_BASE_URL`; the default is `https://api.indrava.net`.
 - Errors: a non-2xx answer throws `Indrava\IndravaException` with `status`, `body`, `errorCode()`, `data()` and `retryAfter`.
 - Retries: a 429 is retried up to `maxRetries` (default 2) after the `Retry-After` seconds.
-- Paging: `$client->pages('posts.list', ['limit' => 100])` yields every item, following `cursor`.
+- Paging: `$client->pages('posts.list', ['limit' => 100])` yields every item, following the `X-Next-Cursor` header.
 - Uploads: `$client->upload($bytes, 'photo.png', 'image/png')` returns the media item; use its `id` in `mediaIds`.
+- Large files: `$client->uploadFile('/path/video.mp4')` uses the resumable upload (`resume`, `onProgress`); `importUrl($url)` and `waitForMedia($id)` add a file from a public address.
+- `$client->waitUntilSettled($postId)` polls until the post is published, failed or `partial`.
 - Transport: curl by default. Pass `transport:` an `Indrava\Transport`, or `new Indrava\Psr18Transport($client, $requestFactory, $streamFactory)` to use any PSR-18 client.
 
 ## Development

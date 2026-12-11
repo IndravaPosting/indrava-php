@@ -8,11 +8,121 @@ namespace Indrava\Resources;
 
 use Indrava\Client;
 
+/** Operations of `access`. Each takes the flat input (path, query and body fields together). */
+final class Access
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Give a member a role and the own-posts-only switch (`PUT /settings/access/members/{userId}`) */
+    public function assign(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('access.assign', $input, $options);
+    }
+
+    /** Who can use one channel (`GET /channels/{id}/access`) */
+    public function forChannel(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('access.forChannel', $input, $options);
+    }
+
+    /** Get the workspace's access overlay (`GET /settings/access`) */
+    public function overview(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('access.overview', $input, $options);
+    }
+
+    /** Delete a custom role (`DELETE /settings/access/roles/{id}`) */
+    public function removeRole(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('access.removeRole', $input, $options);
+    }
+
+    /** Create or update a custom role (`POST /settings/access/roles`) */
+    public function saveRole(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('access.saveRole', $input, $options);
+    }
+
+    /** Set one member's level on one channel (`PUT /settings/access/members/{userId}/channels/{channelId}`) */
+    public function setChannel(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('access.setChannel', $input, $options);
+    }
+}
+
 /** Operations of `advocacy`. Each takes the flat input (path, query and body fields together). */
 final class Advocacy
 {
     public function __construct(private readonly Client $client)
     {
+    }
+
+    /** Add advocates by email (`POST /advocacy/advocates`) */
+    public function advocateAdd(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.advocateAdd', $input, $options);
+    }
+
+    /** Add a workspace member as an advocate (`POST /advocacy/advocates/member`) */
+    public function advocateAddMember(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.advocateAddMember', $input, $options);
+    }
+
+    /** Mail an advocate their link again (`POST /advocacy/advocates/{id}/invite`) */
+    public function advocateInvite(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.advocateInvite', $input, $options);
+    }
+
+    /** Get an advocate's personal link (`POST /advocacy/advocates/{id}/link`) */
+    public function advocateLink(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.advocateLink', $input, $options);
+    }
+
+    /** Remove an advocate (`DELETE /advocacy/advocates/{id}`) */
+    public function advocateRemove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.advocateRemove', $input, $options);
+    }
+
+    /** One advocate's advocacy figures (`GET /advocacy/advocates/{advocateId}/report`) */
+    public function advocateReport(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.advocateReport', $input, $options);
+    }
+
+    /** Withdraw an advocate's links (`POST /advocacy/advocates/{id}/revoke`) */
+    public function advocateRevoke(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.advocateRevoke', $input, $options);
+    }
+
+    /** Change an advocate (`PATCH /advocacy/advocates/{id}`) */
+    public function advocateUpdate(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.advocateUpdate', $input, $options);
+    }
+
+    /** List a programme's advocates (`GET /advocacy/advocates`) */
+    public function advocates(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.advocates', $input, $options);
+    }
+
+    /** Read the programme's feed now (`POST /advocacy/programs/{programId}/feed/run`) */
+    public function feedRun(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.feedRun', $input, $options);
+    }
+
+    /** Make a draft story from a post (`POST /advocacy/stories/from-post`) */
+    public function fromPost(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.fromPost', $input, $options);
     }
 
     /** Advocacy leaderboard: points, shares and clicks per advocate (`GET /advocacy/leaderboard`) */
@@ -21,16 +131,94 @@ final class Advocacy
         return $this->client->call('advocacy.leaderboard', $input, $options);
     }
 
+    /** Delete an advocacy programme (`DELETE /advocacy/programs/{id}`) */
+    public function programRemove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.programRemove', $input, $options);
+    }
+
+    /** Create or update an advocacy programme (`POST /advocacy/programs`) */
+    public function programSave(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.programSave', $input, $options);
+    }
+
+    /** List advocacy programmes (`GET /advocacy/programs`) */
+    public function programs(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.programs', $input, $options);
+    }
+
+    /** Advocacy report of a programme (`GET /advocacy/report`) */
+    public function report(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.report', $input, $options);
+    }
+
+    /** Advocacy report as CSV (`GET /advocacy/report/csv`) */
+    public function reportCsv(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.reportCsv', $input, $options);
+    }
+
+    /** Schedule a story to the caller's own channels (`POST /advocacy/stories/{storyId}/schedule`) */
+    public function schedule(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.schedule', $input, $options);
+    }
+
     /** List advocacy stories (`GET /advocacy/stories`) */
     public function stories(array $input = [], array $options = []): mixed
     {
         return $this->client->call('advocacy.stories', $input, $options);
     }
 
+    /** Delete a story (`DELETE /advocacy/stories/{id}`) */
+    public function storyRemove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.storyRemove', $input, $options);
+    }
+
     /** Create or update an advocacy story (a draft until published) (`POST /advocacy/stories`) */
     public function storySave(array $input = [], array $options = []): mixed
     {
         return $this->client->call('advocacy.storySave', $input, $options);
+    }
+
+    /** Publish, archive or reopen a story (`POST /advocacy/stories/{id}/status`) */
+    public function storyStatus(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.storyStatus', $input, $options);
+    }
+
+    /** Accept or decline a suggestion (`POST /advocacy/suggestions/{id}/decision`) */
+    public function suggestionDecide(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.suggestionDecide', $input, $options);
+    }
+
+    /** List advocates' story suggestions (`GET /advocacy/suggestions`) */
+    public function suggestions(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.suggestions', $input, $options);
+    }
+
+    /** Delete a topic (`DELETE /advocacy/topics/{id}`) */
+    public function topicRemove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.topicRemove', $input, $options);
+    }
+
+    /** Create or rename a topic (`POST /advocacy/topics`) */
+    public function topicSave(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.topicSave', $input, $options);
+    }
+
+    /** List a programme's topics (`GET /advocacy/topics`) */
+    public function topics(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('advocacy.topics', $input, $options);
     }
 }
 
@@ -55,6 +243,24 @@ final class Ai
     {
     }
 
+    /** Check a post before it is scheduled (`POST /posts/check`) */
+    public function check(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('ai.check', $input, $options);
+    }
+
+    /** List where each platform takes an AI-generated declaration (`GET /ai/disclosure`) */
+    public function disclosure(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('ai.disclosure', $input, $options);
+    }
+
+    /** Write a post for each channel, in each channel's voice (`POST /ai/channel-drafts`) */
+    public function draft(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('ai.draft', $input, $options);
+    }
+
     /** List the image and video generators and the credits left (`GET /media/generate/options`) */
     public function generation(array $input = [], array $options = []): mixed
     {
@@ -67,6 +273,24 @@ final class Ai
         return $this->client->call('ai.image', $input, $options);
     }
 
+    /** Rewrite a post with a named action (`POST /ai/rewrite-action`) */
+    public function rewrite(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('ai.rewrite', $input, $options);
+    }
+
+    /** Cut a long text into thread parts that fit a channel (`POST /posts/split`) */
+    public function split(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('ai.split', $input, $options);
+    }
+
+    /** Get whether AI is available and this month's use (`GET /ai/status`) */
+    public function status(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('ai.status', $input, $options);
+    }
+
     /** Start generating a video into the media library (`POST /media/generate/video`) */
     public function videoStart(array $input = [], array $options = []): mixed
     {
@@ -77,6 +301,24 @@ final class Ai
     public function videoStatus(array $input = [], array $options = []): mixed
     {
         return $this->client->call('ai.videoStatus', $input, $options);
+    }
+
+    /** Get the brand voice (`GET /ai/voice`) */
+    public function voiceGet(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('ai.voice.get', $input, $options);
+    }
+
+    /** Learn the voice again from the best posts and the examples (`POST /ai/voice/regenerate`) */
+    public function voiceRegenerate(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('ai.voice.regenerate', $input, $options);
+    }
+
+    /** Set the brand voice (`PUT /ai/voice`) */
+    public function voiceSave(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('ai.voice.save', $input, $options);
     }
 }
 
@@ -136,11 +378,199 @@ final class AiTools
     }
 }
 
+/** Operations of `aiWriting`. Each takes the flat input (path, query and body fields together). */
+final class AiWriting
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Get a channel's AI queue filler (`GET /ai/autofill/{channelId}`) */
+    public function autofillGet(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.autofill.get', $input, $options);
+    }
+
+    /** Fill a channel's next empty slot, or its week, now (`POST /ai/autofill/{channelId}/run`) */
+    public function autofillRun(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.autofill.run', $input, $options);
+    }
+
+    /** Set a channel's AI queue filler (`PUT /ai/autofill/{channelId}`) */
+    public function autofillSet(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.autofill.set', $input, $options);
+    }
+
+    /** Write one draft per topic for a channel (`POST /ai/batch`) */
+    public function batch(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.batch', $input, $options);
+    }
+
+    /** List the built-in writing styles, prompt categories, prompts and commands (`GET /ai/catalogue`) */
+    public function catalogue(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.catalogue', $input, $options);
+    }
+
+    /** Apply a free instruction to a post or a selection (`POST /ai/command`) */
+    public function command(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.command', $input, $options);
+    }
+
+    /** Read the text of a document, audio or video file (`POST /ai/extract/file`) */
+    public function extractFile(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.extract.file', $input, $options);
+    }
+
+    /** Read the text of a web page or YouTube video (`POST /ai/extract/url`) */
+    public function extractUrl(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.extract.url', $input, $options);
+    }
+
+    /** Judge a post's opening line (`POST /ai/hooks/check`) */
+    public function hooksCheck(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.hooks.check', $input, $options);
+    }
+
+    /** Write thread ideas, opening hooks, a rewritten hook, a story version or endings (`POST /ai/hooks`) */
+    public function hooksRun(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.hooks.run', $input, $options);
+    }
+
+    /** List standing instructions (`GET /ai/instructions`) */
+    public function instructionsList(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.instructions.list', $input, $options);
+    }
+
+    /** Set a standing instruction for a command (`PUT /ai/instructions`) */
+    public function instructionsSet(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.instructions.set', $input, $options);
+    }
+
+    /** Get the workspace's own AI model (`GET /settings/ai-key`) */
+    public function ownKeyGet(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.ownKey.get', $input, $options);
+    }
+
+    /** Stop using the workspace's own AI model (`DELETE /settings/ai-key`) */
+    public function ownKeyRemove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.ownKey.remove', $input, $options);
+    }
+
+    /** Use the workspace's own AI model (`PUT /settings/ai-key`) */
+    public function ownKeySave(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.ownKey.save', $input, $options);
+    }
+
+    /** Predict a draft's engagement on a channel (`POST /ai/predict`) */
+    public function predict(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.predict', $input, $options);
+    }
+
+    /** List saved prompts (`GET /ai/prompts`) */
+    public function promptsList(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.prompts.list', $input, $options);
+    }
+
+    /** Delete a saved prompt (`DELETE /ai/prompts/{id}`) */
+    public function promptsRemove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.prompts.remove', $input, $options);
+    }
+
+    /** Save a prompt (`POST /ai/prompts`) */
+    public function promptsSave(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.prompts.save', $input, $options);
+    }
+
+    /** Save generated texts as drafts (`POST /ai/drafts`) */
+    public function saveDrafts(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.saveDrafts', $input, $options);
+    }
+
+    /** Rewrite a post as spintax (`POST /ai/spintax`) */
+    public function spintax(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.spintax', $input, $options);
+    }
+
+    /** Write a first batch of drafts: one per category per channel (`POST /ai/strategy/drafts`) */
+    public function strategyDrafts(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.strategy.drafts', $input, $options);
+    }
+
+    /** Propose platforms, content categories and a weekly schedule (`POST /ai/strategy`) */
+    public function strategyPropose(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.strategy.propose', $input, $options);
+    }
+
+    /** Translate a post into several languages (`POST /ai/translations`) */
+    public function translate(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.translate', $input, $options);
+    }
+
+    /** Write 3 to 5 scored versions of a post per channel (`POST /ai/versions`) */
+    public function versions(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.versions', $input, $options);
+    }
+
+    /** Record an edit to, or rejection of, an AI text (`POST /ai/voice/feedback`) */
+    public function voiceLearningFeedback(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.voiceLearning.feedback', $input, $options);
+    }
+
+    /** Queue learning the voice from past posts (`POST /ai/voice/learn`) */
+    public function voiceLearningFromPosts(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.voiceLearning.fromPosts', $input, $options);
+    }
+
+    /** Learn the voice from past posts now (`POST /ai/voice/learn-now`) */
+    public function voiceLearningFromPostsNow(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.voiceLearning.fromPostsNow', $input, $options);
+    }
+
+    /** Learn voice, audience and products from a web page (`POST /ai/voice/learn-website`) */
+    public function voiceLearningFromWebsite(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('aiWriting.voiceLearning.fromWebsite', $input, $options);
+    }
+}
+
 /** Operations of `analytics`. Each takes the flat input (path, query and body fields together). */
 final class Analytics
 {
     public function __construct(private readonly Client $client)
     {
+    }
+
+    /** Every post of a period, made in Indrava or found on the platform (`GET /analytics/all-posts`) */
+    public function allPosts(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('analytics.allPosts', $input, $options);
     }
 
     /** A channel's audience by age, gender, country, city and language (`GET /analytics/channels/{id}/audience`) */
@@ -191,10 +621,40 @@ final class Analytics
         return $this->client->call('analytics.overview', $input, $options);
     }
 
+    /** List the platforms that report numbers (`GET /analytics/platforms`) */
+    public function platforms(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('analytics.platforms', $input, $options);
+    }
+
+    /** Latest totals of each post published in the last 90 days (`GET /analytics/post-totals`) */
+    public function postTotals(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('analytics.postTotals', $input, $options);
+    }
+
+    /** The latest numbers of many posts, per channel (`GET /analytics/posts/latest`) */
+    public function postsLatest(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('analytics.postsLatest', $input, $options);
+    }
+
+    /** Everything a client report needs for one period (`GET /analytics/report`) */
+    public function report(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('analytics.report', $input, $options);
+    }
+
     /** Read posts made outside Indrava and the audience split now (`POST /analytics/sync-external`) */
     public function syncExternal(array $input = [], array $options = []): mixed
     {
         return $this->client->call('analytics.syncExternal', $input, $options);
+    }
+
+    /** When the numbers were last read and when the next reads run (`GET /analytics/sync-status`) */
+    public function syncStatus(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('analytics.syncStatus', $input, $options);
     }
 
     /** Performance per tag in a period (`GET /analytics/tags`) */
@@ -215,6 +675,60 @@ final class AnalyticsPrefs
 {
     public function __construct(private readonly Client $client)
     {
+    }
+
+    /** Add a note to the charts on one day (`POST /analytics/annotations`) */
+    public function addAnnotation(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('analyticsPrefs.addAnnotation', $input, $options);
+    }
+
+    /** Chart notes of a period (`GET /analytics/annotations`) */
+    public function annotations(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('analyticsPrefs.annotations', $input, $options);
+    }
+
+    /** List the workspace's metric goals (`GET /analytics/goals`) */
+    public function goals(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('analyticsPrefs.goals', $input, $options);
+    }
+
+    /** The analytics tiles and columns the caller chose (`GET /analytics/metric-set`) */
+    public function metricSet(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('analyticsPrefs.metricSet', $input, $options);
+    }
+
+    /** Score one channel's week again now (`POST /analytics/takeaways/{channelId}/refresh`) */
+    public function refreshTakeaway(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('analyticsPrefs.refreshTakeaway', $input, $options);
+    }
+
+    /** Delete a chart note (`DELETE /analytics/annotations/{id}`) */
+    public function removeAnnotation(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('analyticsPrefs.removeAnnotation', $input, $options);
+    }
+
+    /** Remove the goal of one metric (`DELETE /settings/analytics-goals/{metric}`) */
+    public function removeGoal(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('analyticsPrefs.removeGoal', $input, $options);
+    }
+
+    /** Choose the analytics tiles and columns to show (`PUT /analytics/metric-set`) */
+    public function saveMetricSet(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('analyticsPrefs.saveMetricSet', $input, $options);
+    }
+
+    /** Set the goal of one metric (`PUT /settings/analytics-goals`) */
+    public function setGoal(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('analyticsPrefs.setGoal', $input, $options);
     }
 
     /** The weekly score and suggestions of each channel (`GET /analytics/takeaways`) */
@@ -249,10 +763,28 @@ final class Approvals
         return $this->client->call('approvals.list', $input, $options);
     }
 
+    /** Record an approval given outside Indrava (`POST /settings/approvals/record`) */
+    public function recordElsewhere(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('approvals.recordElsewhere', $input, $options);
+    }
+
     /** Submit up to 100 drafts for approval in one call (`POST /posts/submissions`) */
     public function requestMany(array $input = [], array $options = []): mixed
     {
         return $this->client->call('approvals.requestMany', $input, $options);
+    }
+
+    /** Get the approval workflow of the workspace or one client (`GET /settings/approvals`) */
+    public function settingsGet(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('approvals.settings.get', $input, $options);
+    }
+
+    /** Set the approval workflow of the workspace or one client (`PUT /settings/approvals`) */
+    public function settingsSet(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('approvals.settings.set', $input, $options);
     }
 
     /** Submit a draft: for approval, or straight to the calendar when none is needed (`POST /posts/{postId}/submit`) */
@@ -266,6 +798,44 @@ final class Approvals
     {
         return $this->client->call('approvals.withdraw', $input, $options);
     }
+
+    /** List named approval workflows (`GET /settings/approvals/workflows`) */
+    public function workflowsList(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('approvals.workflows.list', $input, $options);
+    }
+
+    /** Delete a named approval workflow (`DELETE /settings/approvals/workflows/{id}`) */
+    public function workflowsRemove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('approvals.workflows.remove', $input, $options);
+    }
+
+    /** Create or replace a named approval workflow (`POST /settings/approvals/workflows`) */
+    public function workflowsSave(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('approvals.workflows.save', $input, $options);
+    }
+}
+
+/** Operations of `audit`. Each takes the flat input (path, query and body fields together). */
+final class Audit
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** List the actions the audit trail records (`GET /settings/audit/actions`) */
+    public function actions(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('audit.actions', $input, $options);
+    }
+
+    /** List the workspace's audit trail (`GET /settings/audit`) */
+    public function list(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('audit.list', $input, $options);
+    }
 }
 
 /** Operations of `automations`. Each takes the flat input (path, query and body fields together). */
@@ -275,10 +845,28 @@ final class Automations
     {
     }
 
+    /** Platforms comment rules work on (`GET /automations/comment-providers`) */
+    public function commentProviders(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('automations.commentProviders', $input, $options);
+    }
+
     /** People who gave an address in an automation flow (`GET /automations/contacts`) */
     public function contacts(array $input = [], array $options = []): mixed
     {
         return $this->client->call('automations.contacts', $input, $options);
+    }
+
+    /** Flow contacts as CSV (`GET /automations/contacts/csv`) */
+    public function contactsCsv(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('automations.contactsCsv', $input, $options);
+    }
+
+    /** Rules each channel's new posts join by default (`GET /automations/defaults`) */
+    public function defaults(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('automations.defaults', $input, $options);
     }
 
     /** Delete a published post at the platform (the post stays in Indrava) (`DELETE /posts/{id}/published`) */
@@ -299,10 +887,22 @@ final class Automations
         return $this->client->call('automations.followUps', $input, $options);
     }
 
+    /** The rules a post can be picked for (`GET /automations/posts/{postId}`) */
+    public function forPost(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('automations.forPost', $input, $options);
+    }
+
     /** Automation run history across rules, filtered by rule, status and dates (`GET /automations/history`) */
     public function history(array $input = [], array $options = []): mixed
     {
         return $this->client->call('automations.history', $input, $options);
+    }
+
+    /** A post's timed automation jobs (`GET /automations/posts/{postId}/jobs`) */
+    public function jobsForPost(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('automations.jobsForPost', $input, $options);
     }
 
     /** List automation rules (`GET /automations`) */
@@ -317,16 +917,40 @@ final class Automations
         return $this->client->call('automations.numbers', $input, $options);
     }
 
+    /** Pick a post for a rule, or take it out (`POST /automations/{ruleId}/posts`) */
+    public function pick(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('automations.pick', $input, $options);
+    }
+
     /** Posts ranked by how many automation runs they brought (`GET /automations/posts`) */
     public function postRanking(array $input = [], array $options = []): mixed
     {
         return $this->client->call('automations.postRanking', $input, $options);
     }
 
+    /** A direct-message campaign's recap (`GET /automations/{ruleId}/recap`) */
+    public function recap(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('automations.recap', $input, $options);
+    }
+
     /** Delete an automation rule and its run history (`DELETE /automations/{id}`) */
     public function remove(array $input = [], array $options = []): mixed
     {
         return $this->client->call('automations.remove', $input, $options);
+    }
+
+    /** Set the order rules see a message in (`POST /automations/order`) */
+    public function reorder(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('automations.reorder', $input, $options);
+    }
+
+    /** Platforms a repost action works on (`GET /automations/repost-providers`) */
+    public function repostProviders(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('automations.repostProviders', $input, $options);
     }
 
     /** A rule's 50 newest runs: what it did, or why it could not (`GET /automations/{ruleId}/runs`) */
@@ -340,6 +964,68 @@ final class Automations
     {
         return $this->client->call('automations.save', $input, $options);
     }
+
+    /** Create a rule-builder rule, or with `id` change one (`POST /automations/rules`) */
+    public function saveRule(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('automations.saveRule', $input, $options);
+    }
+
+    /** Set the rules a channel's new posts join (`PUT /automations/defaults/{channelId}`) */
+    public function setDefaults(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('automations.setDefaults', $input, $options);
+    }
+
+    /** Ready-made rule structures (`GET /automations/templates`) */
+    public function templates(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('automations.templates', $input, $options);
+    }
+
+    /** Try a comment rule without saving it (`POST /automations/test`) */
+    public function test(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('automations.test', $input, $options);
+    }
+
+    /** Automatic answers used this month (`GET /automations/usage`) */
+    public function usage(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('automations.usage', $input, $options);
+    }
+}
+
+/** Operations of `billing`. Each takes the flat input (path, query and body fields together). */
+final class Billing
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** List the workspace's invoices (`GET /settings/billing/invoices`) */
+    public function invoices(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('billing.invoices', $input, $options);
+    }
+
+    /** Preview the next invoice after a plan change (`GET /settings/billing/preview`) */
+    public function preview(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('billing.preview', $input, $options);
+    }
+
+    /** The discount offered in place of cancelling (`GET /settings/billing/retention`) */
+    public function retention(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('billing.retention', $input, $options);
+    }
+
+    /** The workspace's plan, usage of each limit and the plans on offer (`GET /usage/billing`) */
+    public function status(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('billing.status', $input, $options);
+    }
 }
 
 /** Operations of `bio`. Each takes the flat input (path, query and body fields together). */
@@ -349,16 +1035,208 @@ final class Bio
     {
     }
 
+    /** Copy a page under a new address (`POST /links/bio/{id}/clone`) */
+    public function clone(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('bio.clone', $input, $options);
+    }
+
+    /** Read a public Linktree page into a draft (`POST /links/bio/import-linktree`) */
+    public function importLinktree(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('bio.importLinktree', $input, $options);
+    }
+
+    /** Add a channel's last 50 posts to the grid (`POST /links/bio/import-posts`) */
+    public function importPosts(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('bio.importPosts', $input, $options);
+    }
+
     /** List link-in-bio pages with their public addresses (`GET /links/bio`) */
     public function list(array $input = [], array $options = []): mixed
     {
         return $this->client->call('bio.list', $input, $options);
     }
 
+    /** A post's links in the page grid (`GET /links/bio/posts/{postId}`) */
+    public function postLinks(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('bio.postLinks', $input, $options);
+    }
+
+    /** Render an unsaved page as HTML (`POST /links/bio/preview`) */
+    public function preview(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('bio.preview', $input, $options);
+    }
+
+    /** Delete a link-in-bio page (`DELETE /links/bio/{id}`) */
+    public function remove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('bio.remove', $input, $options);
+    }
+
+    /** Delete one sign-up (`DELETE /links/bio/signups/{id}`) */
+    public function removeSignup(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('bio.removeSignup', $input, $options);
+    }
+
+    /** Create or replace a link-in-bio page (`POST /links/bio`) */
+    public function save(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('bio.save', $input, $options);
+    }
+
+    /** Put a post in the page grid with its links (`PUT /links/bio/posts/{postId}`) */
+    public function setPostLinks(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('bio.setPostLinks', $input, $options);
+    }
+
+    /** List the addresses left in a page's sign-up form (`GET /links/bio/{id}/signups`) */
+    public function signups(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('bio.signups', $input, $options);
+    }
+
+    /** A page's sign-ups as CSV (`GET /links/bio/{id}/signups.csv`) */
+    public function signupsCsv(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('bio.signupsCsv', $input, $options);
+    }
+
     /** Views, clicks and click-through of a bio page (`GET /links/bio/{id}/stats`) */
     public function stats(array $input = [], array $options = []): mixed
     {
         return $this->client->call('bio.stats', $input, $options);
+    }
+
+    /** A page's numbers as CSV (`GET /links/bio/{id}/stats.csv`) */
+    public function statsCsv(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('bio.statsCsv', $input, $options);
+    }
+}
+
+/** Operations of `board`. Each takes the flat input (path, query and body fields together). */
+final class Board
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Assign posts to a member (`POST /posts/board/assignee`) */
+    public function assign(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('board.assign', $input, $options);
+    }
+
+    /** Stage and assignee of posts (`GET /posts/board/assignments`) */
+    public function assignments(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('board.assignments', $input, $options);
+    }
+
+    /** Next free posting times of a channel (`GET /slots/{channelId}/free`) */
+    public function freeSlots(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('board.freeSlots', $input, $options);
+    }
+
+    /** A channel's feed grid (`GET /posts/board/grid/{channelId}`) */
+    public function grid(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('board.grid', $input, $options);
+    }
+
+    /** Move posts to a stage (`POST /posts/board/stage`) */
+    public function setStage(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('board.setStage', $input, $options);
+    }
+
+    /** Delete a board stage (`DELETE /settings/board-stages/{id}`) */
+    public function stageRemove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('board.stageRemove', $input, $options);
+    }
+
+    /** Reorder the board's stages (`PUT /settings/board-stages/order`) */
+    public function stageReorder(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('board.stageReorder', $input, $options);
+    }
+
+    /** Create or rename a board stage (`POST /settings/board-stages`) */
+    public function stageSave(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('board.stageSave', $input, $options);
+    }
+
+    /** List the board's stages (`GET /posts/board/stages`) */
+    public function stages(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('board.stages', $input, $options);
+    }
+}
+
+/** Operations of `brandKit`. Each takes the flat input (path, query and body fields together). */
+final class BrandKit
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** The brand kit templates are filled with (`GET /designs/brand-kit`) */
+    public function get(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('brandKit.get', $input, $options);
+    }
+
+    /** Reset the brand kit (`DELETE /settings/brand-kit`) */
+    public function reset(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('brandKit.reset', $input, $options);
+    }
+
+    /** Save the brand kit (`PUT /settings/brand-kit`) */
+    public function save(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('brandKit.save', $input, $options);
+    }
+}
+
+/** Operations of `branding`. Each takes the flat input (path, query and body fields together). */
+final class Branding
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Clear the white-label brand (`DELETE /settings/branding`) */
+    public function clear(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('branding.clear', $input, $options);
+    }
+
+    /** The brand the app shows the caller (`GET /settings/branding/current`) */
+    public function get(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('branding.get', $input, $options);
+    }
+
+    /** Save the white-label brand (`PUT /settings/branding`) */
+    public function save(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('branding.save', $input, $options);
+    }
+
+    /** The stored white-label brand (`GET /settings/branding`) */
+    public function settings(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('branding.settings', $input, $options);
     }
 }
 
@@ -367,6 +1245,30 @@ final class Broadcasts
 {
     public function __construct(private readonly Client $client)
     {
+    }
+
+    /** What went out under a broadcast campaign, per partner (`GET /broadcasts/campaigns/{campaignId}/history`) */
+    public function campaignsHistory(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('broadcasts.campaigns.history', $input, $options);
+    }
+
+    /** List broadcast campaigns (`GET /broadcasts/campaigns`) */
+    public function campaignsList(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('broadcasts.campaigns.list', $input, $options);
+    }
+
+    /** Delete a broadcast campaign (`DELETE /broadcasts/campaigns/{id}`) */
+    public function campaignsRemove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('broadcasts.campaigns.remove', $input, $options);
+    }
+
+    /** Create a broadcast campaign, or change one with `id` (`POST /broadcasts/campaigns`) */
+    public function campaignsSave(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('broadcasts.campaigns.save', $input, $options);
     }
 
     /** Export broadcast groups and saved messages (`GET /broadcasts/export`) */
@@ -391,6 +1293,12 @@ final class Broadcasts
     public function groupsMembers(array $input = [], array $options = []): mixed
     {
         return $this->client->call('broadcasts.groups.members', $input, $options);
+    }
+
+    /** Change some fields of a broadcast group (`PATCH /broadcasts/groups/{id}`) */
+    public function groupsPatch(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('broadcasts.groups.patch', $input, $options);
     }
 
     /** Delete a broadcast group (`DELETE /broadcasts/groups/{id}`) */
@@ -447,6 +1355,18 @@ final class Broadcasts
         return $this->client->call('broadcasts.messages.versions', $input, $options);
     }
 
+    /** Change the same fields on many broadcast partners (`POST /broadcasts/partners/bulk`) */
+    public function partnersBulk(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('broadcasts.partners.bulk', $input, $options);
+    }
+
+    /** Check partner webhooks without posting (`POST /broadcasts/partners/check`) */
+    public function partnersCheck(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('broadcasts.partners.check', $input, $options);
+    }
+
     /** Export broadcast partners (`GET /broadcasts/partners/export`) */
     public function partnersExport(array $input = [], array $options = []): mixed
     {
@@ -463,6 +1383,12 @@ final class Broadcasts
     public function partnersList(array $input = [], array $options = []): mixed
     {
         return $this->client->call('broadcasts.partners.list', $input, $options);
+    }
+
+    /** Change some fields of a broadcast partner (`PATCH /broadcasts/partners/{id}`) */
+    public function partnersPatch(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('broadcasts.partners.patch', $input, $options);
     }
 
     /** Delete a broadcast partner (`DELETE /broadcasts/partners/{id}`) */
@@ -505,6 +1431,12 @@ final class Broadcasts
     public function preview(array $input = [], array $options = []): mixed
     {
         return $this->client->call('broadcasts.preview', $input, $options);
+    }
+
+    /** Send a group's broadcast to its test webhook (`POST /broadcasts/send-test`) */
+    public function sendTest(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('broadcasts.sendTest', $input, $options);
     }
 
     /** List what each partner received (`GET /broadcasts/sends`) */
@@ -563,6 +1495,12 @@ final class Bulk
     {
     }
 
+    /** Import one row (`POST /posts/bulk/row`) */
+    public function createRow(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('bulk.createRow', $input, $options);
+    }
+
     /** Export the plan as a CSV (`GET /posts/export/plan`) */
     public function export(array $input = [], array $options = []): mixed
     {
@@ -575,10 +1513,122 @@ final class Bulk
         return $this->client->call('bulk.import', $input, $options);
     }
 
+    /** Read the title and description of many addresses (`POST /posts/bulk/links`) */
+    public function links(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('bulk.links', $input, $options);
+    }
+
+    /** Send one pin to many boards (`POST /posts/bulk/pinterest`) */
+    public function pinterest(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('bulk.pinterest', $input, $options);
+    }
+
     /** Download the CSV template for bulk import (`GET /posts/import/template`) */
     public function template(array $input = [], array $options = []): mixed
     {
         return $this->client->call('bulk.template', $input, $options);
+    }
+
+    /** Check import rows without creating anything (`POST /posts/bulk/validate`) */
+    public function validate(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('bulk.validate', $input, $options);
+    }
+}
+
+/** Operations of `campaigns`. Each takes the flat input (path, query and body fields together). */
+final class Campaigns
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Add posts to a campaign (`POST /posts/campaigns/{campaignId}/posts`) */
+    public function attach(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('campaigns.attach', $input, $options);
+    }
+
+    /** Take posts out of a campaign (`POST /posts/campaigns/{campaignId}/posts/remove`) */
+    public function detach(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('campaigns.detach', $input, $options);
+    }
+
+    /** Campaigns of some posts (`GET /posts/campaigns/by-post`) */
+    public function forPosts(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('campaigns.forPosts', $input, $options);
+    }
+
+    /** Get a campaign with its numbers (`GET /posts/campaigns/{id}`) */
+    public function get(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('campaigns.get', $input, $options);
+    }
+
+    /** Write a campaign's summary with AI (`POST /posts/campaigns/{id}/insights`) */
+    public function insights(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('campaigns.insights', $input, $options);
+    }
+
+    /** List campaigns (`GET /posts/campaigns`) */
+    public function list(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('campaigns.list', $input, $options);
+    }
+
+    /** Delete a campaign (`DELETE /posts/campaigns/{id}`) */
+    public function remove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('campaigns.remove', $input, $options);
+    }
+
+    /** Create or update a campaign (`POST /posts/campaigns`) */
+    public function save(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('campaigns.save', $input, $options);
+    }
+
+    /** Make a public link to a campaign (`POST /posts/campaigns/{id}/share`) */
+    public function share(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('campaigns.share', $input, $options);
+    }
+
+    /** Withdraw a campaign's public link (`DELETE /posts/campaigns/{id}/share`) */
+    public function unshare(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('campaigns.unshare', $input, $options);
+    }
+}
+
+/** Operations of `channelMove`. Each takes the flat input (path, query and body fields together). */
+final class ChannelMove
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Move channels, with their logins and history, to another workspace you manage (`POST /channels/move`) */
+    public function move(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('channelMove.move', $input, $options);
+    }
+
+    /** The workspaces these channels can move to, and the channels that go with them (`POST /channels/move/options`) */
+    public function options(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('channelMove.options', $input, $options);
+    }
+
+    /** Create a workspace you administer, to move channels into (`POST /channels/move/workspace`) */
+    public function workspace(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('channelMove.workspace', $input, $options);
     }
 }
 
@@ -633,10 +1683,16 @@ final class Channels
         return $this->client->call('channels.enable', $input, $options);
     }
 
-    /** List the choices of a live settings field (`GET /channels/{channelId}/options`) */
+    /** List the choices of the live settings fields (`GET /channels/{channelId}/options`) */
     public function fieldOptions(array $input = [], array $options = []): mixed
     {
         return $this->client->call('channels.fieldOptions', $input, $options);
+    }
+
+    /** List the choices of a live settings field, the form's values in the body (`POST /channels/{channelId}/options`) */
+    public function fieldOptionsQuery(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('channels.fieldOptionsQuery', $input, $options);
     }
 
     /** Get one channel with its platform's rules (`GET /channels/{id}`) */
@@ -669,7 +1725,7 @@ final class Channels
         return $this->client->call('channels.remove', $input, $options);
     }
 
-    /** Give a channel a display name of your own (`PATCH /channels/{id}`) */
+    /** Rename a channel or set the post settings its posts start with (`PATCH /channels/{id}`) */
     public function rename(array $input = [], array $options = []): mixed
     {
         return $this->client->call('channels.rename', $input, $options);
@@ -679,6 +1735,12 @@ final class Channels
     public function setPreferences(array $input = [], array $options = []): mixed
     {
         return $this->client->call('channels.setPreferences', $input, $options);
+    }
+
+    /** Make a channel private to the caller, or release it (`PUT /channels/{id}/private`) */
+    public function setPrivate(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('channels.setPrivate', $input, $options);
     }
 
     /** Replace the credentials of a channel that connects with fields (`PUT /channels/{id}/credentials`) */
@@ -695,10 +1757,40 @@ final class Clients
     {
     }
 
+    /** Move channels and posts to a client, or to none with `clientId: null` (`POST /clients/assign`) */
+    public function assign(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('clients.assign', $input, $options);
+    }
+
     /** List clients (`GET /clients`) */
     public function list(array $input = [], array $options = []): mixed
     {
         return $this->client->call('clients.list', $input, $options);
+    }
+
+    /** List members limited to some clients (`GET /clients/members`) */
+    public function membersList(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('clients.members.list', $input, $options);
+    }
+
+    /** Limit a member to some clients (`PUT /clients/members/{userId}`) */
+    public function membersSet(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('clients.members.set', $input, $options);
+    }
+
+    /** Delete a client; its channels and posts stay, without a client (`DELETE /clients/{id}`) */
+    public function remove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('clients.remove', $input, $options);
+    }
+
+    /** Create a client, or rename one with `id` (`POST /clients`) */
+    public function save(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('clients.save', $input, $options);
     }
 }
 
@@ -765,10 +1857,122 @@ final class Competitors
         return $this->client->call('competitors.add', $input, $options);
     }
 
+    /** One competitor in detail (`GET /competitors/{id}`) */
+    public function detail(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('competitors.detail', $input, $options);
+    }
+
     /** List the followed competitors with their numbers (`GET /competitors`) */
     public function list(array $input = [], array $options = []): mixed
     {
         return $this->client->call('competitors.list', $input, $options);
+    }
+
+    /** List networks whose accounts can be followed (`GET /competitors/networks`) */
+    public function networks(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('competitors.networks', $input, $options);
+    }
+
+    /** Read a competitor's numbers now (`POST /competitors/{id}/refresh`) */
+    public function refresh(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('competitors.refresh', $input, $options);
+    }
+
+    /** Stop following a competitor (`DELETE /competitors/{id}`) */
+    public function remove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('competitors.remove', $input, $options);
+    }
+
+    /** Star or unstar a competitor (`POST /competitors/{id}/star`) */
+    public function star(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('competitors.star', $input, $options);
+    }
+}
+
+/** Operations of `compose`. Each takes the flat input (path, query and body fields together). */
+final class Compose
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Get a public page's link card (`GET /posts/link-card`) */
+    public function linkCard(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('compose.linkCard', $input, $options);
+    }
+
+    /** Check attached media against each channel (`POST /posts/media-problems`) */
+    public function mediaProblems(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('compose.mediaProblems', $input, $options);
+    }
+
+    /** Spread a scheduled post over its channels (`POST /posts/{postId}/stagger`) */
+    public function stagger(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('compose.stagger', $input, $options);
+    }
+}
+
+/** Operations of `composePrefs`. Each takes the flat input (path, query and body fields together). */
+final class ComposePrefs
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** List each channel's default post settings (`GET /publishing/channel-defaults`) */
+    public function channelDefaults(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('composePrefs.channelDefaults', $input, $options);
+    }
+
+    /** List saved closing posts (`GET /publishing/finishers`) */
+    public function finishers(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('composePrefs.finishers', $input, $options);
+    }
+
+    /** Get the caller's composer preferences (`GET /publishing/compose-preferences`) */
+    public function get(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('composePrefs.get', $input, $options);
+    }
+
+    /** Delete a closing post (`DELETE /publishing/finishers/{id}`) */
+    public function removeFinisher(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('composePrefs.removeFinisher', $input, $options);
+    }
+
+    /** Replace a channel's default post settings (`PUT /publishing/channel-defaults/{channelId}`) */
+    public function saveChannelDefault(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('composePrefs.saveChannelDefault', $input, $options);
+    }
+
+    /** Create or update a closing post (`POST /publishing/finishers`) */
+    public function saveFinisher(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('composePrefs.saveFinisher', $input, $options);
+    }
+
+    /** Change the caller's composer preferences (`PATCH /publishing/compose-preferences`) */
+    public function set(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('composePrefs.set', $input, $options);
+    }
+
+    /** Set how long publish-now waits so it can be undone (`PUT /settings/undo-window`) */
+    public function setUndo(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('composePrefs.setUndo', $input, $options);
     }
 }
 
@@ -779,16 +1983,28 @@ final class Connections
     {
     }
 
+    /** The workspace's own app for a platform (`GET /channels/own-app/{provider}`) */
+    public function client(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('connections.client', $input, $options);
+    }
+
     /** Finish an OAuth connection after the sign-in (`POST /channels/oauth/complete`) */
     public function complete(array $input = [], array $options = []): mixed
     {
         return $this->client->call('connections.complete', $input, $options);
     }
 
-    /** Create a one-hour link that lets someone without an account connect a channel (`POST /channels/invites`) */
+    /** Create a link that lets someone without an account connect a channel (`POST /channels/invites`) */
     public function inviteLinkCreate(array $input = [], array $options = []): mixed
     {
         return $this->client->call('connections.inviteLink.create', $input, $options);
+    }
+
+    /** Whether a connect link was used, and the channels it connected (`GET /channels/invites/{id}`) */
+    public function inviteLinkGet(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('connections.inviteLink.get', $input, $options);
     }
 
     /** List the connect links that still work (`GET /channels/invites`) */
@@ -809,6 +2025,12 @@ final class Connections
         return $this->client->call('connections.reconnect', $input, $options);
     }
 
+    /** Use the workspace's own app for a platform (`PUT /channels/own-app/{provider}`) */
+    public function setClient(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('connections.setClient', $input, $options);
+    }
+
     /** Get the sign-in URL that connects a channel on an OAuth platform (`POST /channels/oauth/start`) */
     public function start(array $input = [], array $options = []): mixed
     {
@@ -822,11 +2044,139 @@ final class Connections
     }
 }
 
+/** Operations of `contacts`. Each takes the flat input (path, query and body fields together). */
+final class Contacts
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Add a note to a contact (`POST /inbox/contacts/{id}/notes`) */
+    public function addNote(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('contacts.addNote', $input, $options);
+    }
+
+    /** Contacts as CSV (`GET /inbox/contacts/csv`) */
+    public function exportCsv(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('contacts.exportCsv', $input, $options);
+    }
+
+    /** One contact's profile (`GET /inbox/contacts/{id}`) */
+    public function get(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('contacts.get', $input, $options);
+    }
+
+    /** List contacts (`GET /inbox/contacts`) */
+    public function list(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('contacts.list', $input, $options);
+    }
+
+    /** Create a contact list (`POST /inbox/contact-lists`) */
+    public function listsCreate(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('contacts.lists.create', $input, $options);
+    }
+
+    /** List contact lists (`GET /inbox/contact-lists`) */
+    public function listsList(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('contacts.lists.list', $input, $options);
+    }
+
+    /** Add contacts to a hand-made list, or take them off (`POST /inbox/contact-lists/{id}/members`) */
+    public function listsMembers(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('contacts.lists.members', $input, $options);
+    }
+
+    /** Refill a list that fills itself (`POST /inbox/contact-lists/{id}/rebuild`) */
+    public function listsRebuild(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('contacts.lists.rebuild', $input, $options);
+    }
+
+    /** Delete a contact list (`DELETE /inbox/contact-lists/{id}`) */
+    public function listsRemove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('contacts.lists.remove', $input, $options);
+    }
+
+    /** Merge another contact into this one (`POST /inbox/contacts/{id}/merge`) */
+    public function merge(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('contacts.merge', $input, $options);
+    }
+
+    /** How many contacts there are (`GET /inbox/contacts/total`) */
+    public function total(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('contacts.total', $input, $options);
+    }
+
+    /** Change a contact (`PATCH /inbox/contacts/{id}`) */
+    public function update(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('contacts.update', $input, $options);
+    }
+}
+
 /** Operations of `designs`. Each takes the flat input (path, query and body fields together). */
 final class Designs
 {
     public function __construct(private readonly Client $client)
     {
+    }
+
+    /** Write carousels with AI and lay them out (`POST /designs/carousel`) */
+    public function carousel(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('designs.carousel', $input, $options);
+    }
+
+    /** Fill a template with the brand kit and inputs (`POST /designs/templates/{templateId}/fill`) */
+    public function fill(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('designs.fill', $input, $options);
+    }
+
+    /** Read a web page as card material (`POST /designs/from-link`) */
+    public function fromLink(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('designs.fromLink', $input, $options);
+    }
+
+    /** Read a post on X, Bluesky or Mastodon as card material (`POST /designs/from-post`) */
+    public function fromPost(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('designs.fromPost', $input, $options);
+    }
+
+    /** Get one design with its document (`GET /designs/{id}`) */
+    public function get(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('designs.get', $input, $options);
+    }
+
+    /** List designs (`GET /designs`) */
+    public function list(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('designs.list', $input, $options);
+    }
+
+    /** Which of these media files no longer exist (`GET /designs/missing-media`) */
+    public function missingMedia(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('designs.missingMedia', $input, $options);
+    }
+
+    /** Delete a design (`DELETE /designs/{id}`) */
+    public function remove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('designs.remove', $input, $options);
     }
 
     /** Render a template into library images (`POST /designs/render`) */
@@ -841,10 +2191,148 @@ final class Designs
         return $this->client->call('designs.renderStatus', $input, $options);
     }
 
+    /** Create or update a design (`POST /designs`) */
+    public function save(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('designs.save', $input, $options);
+    }
+
     /** List design templates (`GET /designs/templates`) */
     public function templatesList(array $input = [], array $options = []): mixed
     {
         return $this->client->call('designs.templates.list', $input, $options);
+    }
+
+    /** Delete a workspace template (`DELETE /designs/templates/{id}`) */
+    public function templatesRemove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('designs.templates.remove', $input, $options);
+    }
+
+    /** Save a page of a design as a workspace template (`POST /designs/templates`) */
+    public function templatesSave(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('designs.templates.save', $input, $options);
+    }
+}
+
+/** Operations of `destinations`. Each takes the flat input (path, query and body fields together). */
+final class Destinations
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Add a chat destination (`POST /settings/destinations`) */
+    public function create(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('destinations.create', $input, $options);
+    }
+
+    /** List the kinds of news a destination can take (`GET /settings/destinations/kinds`) */
+    public function kinds(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('destinations.kinds', $input, $options);
+    }
+
+    /** List chat destinations for notifications (`GET /settings/destinations`) */
+    public function list(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('destinations.list', $input, $options);
+    }
+
+    /** Delete a chat destination (`DELETE /settings/destinations/{id}`) */
+    public function remove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('destinations.remove', $input, $options);
+    }
+
+    /** Send a test message to a chat destination (`POST /settings/destinations/test`) */
+    public function test(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('destinations.test', $input, $options);
+    }
+
+    /** Rename a chat destination, change its kinds or switch it (`PATCH /settings/destinations/{id}`) */
+    public function update(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('destinations.update', $input, $options);
+    }
+}
+
+/** Operations of `developers`. Each takes the flat input (path, query and body fields together). */
+final class Developers
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** API facts: base URL, scopes and app events (`GET /settings/developers`) */
+    public function info(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('developers.info', $input, $options);
+    }
+}
+
+/** Operations of `drips`. Each takes the flat input (path, query and body fields together). */
+final class Drips
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Schedule a drip run's posts (`POST /publishing/drips/runs/{id}/approve`) */
+    public function approve(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('drips.approve', $input, $options);
+    }
+
+    /** Discard a drip run (`POST /publishing/drips/runs/{id}/discard`) */
+    public function discard(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('drips.discard', $input, $options);
+    }
+
+    /** Edit a drip run in review (`PUT /publishing/drips/runs/{id}`) */
+    public function editRun(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('drips.editRun', $input, $options);
+    }
+
+    /** Delete a drip template (`DELETE /publishing/drips/templates/{id}`) */
+    public function removeTemplate(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('drips.removeTemplate', $input, $options);
+    }
+
+    /** List drip runs (`GET /publishing/drips/runs`) */
+    public function runs(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('drips.runs', $input, $options);
+    }
+
+    /** Create or update a drip template (`POST /publishing/drips/templates`) */
+    public function saveTemplate(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('drips.saveTemplate', $input, $options);
+    }
+
+    /** Preview the dates a drip template gives (`POST /publishing/drips/shape`) */
+    public function shape(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('drips.shape', $input, $options);
+    }
+
+    /** Start a drip from a page (`POST /publishing/drips/runs`) */
+    public function start(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('drips.start', $input, $options);
+    }
+
+    /** List drip templates (`GET /publishing/drips/templates`) */
+    public function templates(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('drips.templates', $input, $options);
     }
 }
 
@@ -952,6 +2440,68 @@ final class Embed
     }
 }
 
+/** Operations of `evergreen`. Each takes the flat input (path, query and body fields together). */
+final class Evergreen
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** List which channels fill empty slots from the pool (`GET /publishing/evergreen/fills`) */
+    public function fills(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('evergreen.fills', $input, $options);
+    }
+
+    /** List the evergreen pool (`GET /publishing/evergreen`) */
+    public function list(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('evergreen.list', $input, $options);
+    }
+
+    /** Mark a post evergreen (`PUT /publishing/evergreen/{postId}`) */
+    public function mark(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('evergreen.mark', $input, $options);
+    }
+
+    /** Suggest the evergreen post for a slot (`GET /publishing/evergreen/proposal`) */
+    public function propose(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('evergreen.propose', $input, $options);
+    }
+
+    /** Schedule a fresh copy of an evergreen post (`POST /publishing/evergreen/{postId}/recycle`) */
+    public function recycle(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('evergreen.recycle', $input, $options);
+    }
+
+    /** Turn evergreen slot filling on or off for a channel (`PUT /publishing/evergreen/fills/{channelId}`) */
+    public function setFill(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('evergreen.setFill', $input, $options);
+    }
+
+    /** Take a post out of the evergreen pool (`DELETE /publishing/evergreen/{postId}`) */
+    public function unmark(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('evergreen.unmark', $input, $options);
+    }
+
+    /** What will probably go out between two dates (`GET /publishing/upcoming`) */
+    public function upcoming(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('evergreen.upcoming', $input, $options);
+    }
+
+    /** Change one evergreen post's limits (`PATCH /publishing/evergreen/{postId}`) */
+    public function update(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('evergreen.update', $input, $options);
+    }
+}
+
 /** Operations of `feeds`. Each takes the flat input (path, query and body fields together). */
 final class Feeds
 {
@@ -963,6 +2513,24 @@ final class Feeds
     public function articles(array $input = [], array $options = []): mixed
     {
         return $this->client->call('feeds.articles', $input, $options);
+    }
+
+    /** Post a feed's newest items now (`POST /feeds/{id}/backlog`) */
+    public function backlog(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('feeds.backlog', $input, $options);
+    }
+
+    /** Find the feeds a site announces (`GET /feeds/discover`) */
+    public function discover(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('feeds.discover', $input, $options);
+    }
+
+    /** Create feeds from an OPML file (`POST /feeds/opml`) */
+    public function importOpml(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('feeds.importOpml', $input, $options);
     }
 
     /** List feeds (`GET /feeds`) */
@@ -983,16 +2551,114 @@ final class Feeds
         return $this->client->call('feeds.remove', $input, $options);
     }
 
+    /** Forget articles a feed listed (`POST /feeds/{id}/articles/remove`) */
+    public function removeArticles(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('feeds.removeArticles', $input, $options);
+    }
+
     /** Create or update a feed that turns new items into posts (`POST /feeds`) */
     public function save(array $input = [], array $options = []): mixed
     {
         return $this->client->call('feeds.save', $input, $options);
     }
 
+    /** Turn picked articles into posts or list items (`POST /feeds/{id}/articles/schedule`) */
+    public function scheduleArticles(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('feeds.scheduleArticles', $input, $options);
+    }
+
     /** Read a feed now (`POST /feeds/{id}/sync`) */
     public function sync(array $input = [], array $options = []): mixed
     {
         return $this->client->call('feeds.sync', $input, $options);
+    }
+}
+
+/** Operations of `flags`. Each takes the flat input (path, query and body fields together). */
+final class Flags
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Get the feature flags on for this workspace (`GET /me/flags`) */
+    public function get(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('flags.get', $input, $options);
+    }
+}
+
+/** Operations of `ga`. Each takes the flat input (path, query and body fields together). */
+final class Ga
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Disconnect Google Analytics (`DELETE /settings/google-analytics`) */
+    public function disconnect(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('ga.disconnect', $input, $options);
+    }
+
+    /** List the Google Analytics properties the connected account can read (`GET /settings/google-analytics/properties`) */
+    public function properties(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('ga.properties', $input, $options);
+    }
+
+    /** Pick the Google Analytics property reports read (`PUT /settings/google-analytics/property`) */
+    public function select(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('ga.select', $input, $options);
+    }
+
+    /** Whether Google Analytics is connected, and to which property (`GET /analytics/google-analytics`) */
+    public function status(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('ga.status', $input, $options);
+    }
+}
+
+/** Operations of `handoff`. Each takes the flat input (path, query and body fields together). */
+final class Handoff
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** List Reminder channels and who is asked to post (`GET /channels/reminders`) */
+    public function channels(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('handoff.channels', $input, $options);
+    }
+
+    /** Set who is asked to post for a Reminder channel (`PUT /channels/reminders/{channelId}`) */
+    public function setRecipients(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('handoff.setRecipients', $input, $options);
+    }
+
+    /** Where a post's Reminder hand-offs stand (`GET /posts/{postId}/reminders`) */
+    public function status(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('handoff.status', $input, $options);
+    }
+}
+
+/** Operations of `home`. Each takes the flat input (path, query and body fields together). */
+final class Home
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Count the workspace's members and open invitations (`GET /members/count`) */
+    public function team(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('home.team', $input, $options);
     }
 }
 
@@ -1009,10 +2675,46 @@ final class Ideas
         return $this->client->call('ideas.create', $input, $options);
     }
 
+    /** Delete an idea group (`DELETE /ideas/groups/{id}`) */
+    public function groupRemove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('ideas.groupRemove', $input, $options);
+    }
+
+    /** Create or rename an idea group (`POST /ideas/groups`) */
+    public function groupSave(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('ideas.groupSave', $input, $options);
+    }
+
+    /** List idea groups (`GET /ideas/groups`) */
+    public function groups(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('ideas.groups', $input, $options);
+    }
+
     /** List the ideas library (`GET /ideas`) */
     public function list(array $input = [], array $options = []): mixed
     {
         return $this->client->call('ideas.list', $input, $options);
+    }
+
+    /** Delete an idea (`DELETE /ideas/{id}`) */
+    public function remove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('ideas.remove', $input, $options);
+    }
+
+    /** Change an idea (`PATCH /ideas/{id}`) */
+    public function update(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('ideas.update', $input, $options);
+    }
+
+    /** Mark an idea used or unused (`POST /ideas/{id}/use`) */
+    public function use(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('ideas.use', $input, $options);
     }
 }
 
@@ -1035,6 +2737,24 @@ final class Inbox
         return $this->client->call('inbox.assign', $input, $options);
     }
 
+    /** Assign many conversations (`POST /inbox/assign/batch`) */
+    public function assignMany(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inbox.assignMany', $input, $options);
+    }
+
+    /** The channels the inbox reads (`GET /inbox/channels`) */
+    public function channels(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inbox.channels', $input, $options);
+    }
+
+    /** Ids of the conversations under one of our posts (`GET /inbox/posts/{postId}/ids`) */
+    public function idsUnderPost(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inbox.idsUnderPost', $input, $options);
+    }
+
     /** Put a label on conversations, or take it off (`POST /inbox/labels/apply`) */
     public function labelMany(array $input = [], array $options = []): mixed
     {
@@ -1045,6 +2765,24 @@ final class Inbox
     public function labelsList(array $input = [], array $options = []): mixed
     {
         return $this->client->call('inbox.labels.list', $input, $options);
+    }
+
+    /** Delete a label (`DELETE /inbox/labels/{id}`) */
+    public function labelsRemove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inbox.labels.remove', $input, $options);
+    }
+
+    /** Create a label, or with `id` change one (`POST /inbox/labels`) */
+    public function labelsSave(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inbox.labels.save', $input, $options);
+    }
+
+    /** Conversations labelled since a date, per label (`GET /inbox/labels/volume`) */
+    public function labelsVolume(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inbox.labels.volume', $input, $options);
     }
 
     /** List inbox conversations, latest activity first (`GET /inbox`) */
@@ -1059,6 +2797,24 @@ final class Inbox
         return $this->client->call('inbox.moderate', $input, $options);
     }
 
+    /** Add an internal note to a conversation (`POST /inbox/{conversationId}/notes`) */
+    public function notesAdd(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inbox.notes.add', $input, $options);
+    }
+
+    /** Delete an internal note (`DELETE /inbox/notes/{id}`) */
+    public function notesRemove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inbox.notes.remove', $input, $options);
+    }
+
+    /** Our published posts that have conversations (`GET /inbox/posts`) */
+    public function posts(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inbox.posts', $input, $options);
+    }
+
     /** Reply to the person's latest message, as the channel: in public, as a private message, or as the answer to a review (`POST /inbox/{id}/reply`) */
     public function reply(array $input = [], array $options = []): mixed
     {
@@ -1071,16 +2827,64 @@ final class Inbox
         return $this->client->call('inbox.reviews', $input, $options);
     }
 
+    /** Bookmark or unbookmark conversations (`POST /inbox/bookmarks`) */
+    public function saveMany(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inbox.saveMany', $input, $options);
+    }
+
+    /** A saved reply filled for a conversation (`GET /inbox/saved-replies/{id}/fill`) */
+    public function savedRepliesFill(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inbox.savedReplies.fill', $input, $options);
+    }
+
     /** List the workspace's saved replies (`GET /inbox/saved-replies`) */
     public function savedRepliesList(array $input = [], array $options = []): mixed
     {
         return $this->client->call('inbox.savedReplies.list', $input, $options);
     }
 
+    /** Delete a saved reply (`DELETE /inbox/saved-replies/{id}`) */
+    public function savedRepliesRemove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inbox.savedReplies.remove', $input, $options);
+    }
+
+    /** Create a saved reply, or with `id` change one (`POST /inbox/saved-replies`) */
+    public function savedRepliesSave(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inbox.savedReplies.save', $input, $options);
+    }
+
+    /** Open or change a conversation's case (`PATCH /inbox/{id}/case`) */
+    public function setCase(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inbox.setCase', $input, $options);
+    }
+
+    /** Mark conversations read or unread (`POST /inbox/read`) */
+    public function setRead(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inbox.setRead', $input, $options);
+    }
+
     /** Mark conversations done, reopen them, or snooze them until a time (`POST /inbox/state`) */
     public function setState(array $input = [], array $options = []): mixed
     {
         return $this->client->call('inbox.setState', $input, $options);
+    }
+
+    /** Mark many conversations done, open or snoozed (`POST /inbox/state/batch`) */
+    public function setStateMany(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inbox.setStateMany', $input, $options);
+    }
+
+    /** Draft a reply to a conversation with AI (`POST /inbox/{id}/draft`) */
+    public function suggest(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inbox.suggest', $input, $options);
     }
 
     /** One conversation with its messages (`GET /inbox/{id}`) */
@@ -1097,10 +2901,130 @@ final class InboxIntel
     {
     }
 
+    /** What the AI answered or handed over on its own (`GET /inbox/auto-log`) */
+    public function autoLog(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inboxIntel.autoLog', $input, $options);
+    }
+
+    /** The inbox's last day in numbers (`GET /inbox/briefing`) */
+    public function briefing(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inboxIntel.briefing', $input, $options);
+    }
+
+    /** Rework a typed reply with AI (`POST /inbox/{id}/draft/edit`) */
+    public function editDraft(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inboxIntel.editDraft', $input, $options);
+    }
+
+    /** Business hours, per channel (`GET /settings/inbox/hours`) */
+    public function hoursList(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inboxIntel.hours.list', $input, $options);
+    }
+
+    /** Remove a channel's business hours (`DELETE /settings/inbox/hours/{channelId}`) */
+    public function hoursRemove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inboxIntel.hours.remove', $input, $options);
+    }
+
+    /** Set a channel's business hours (`PUT /settings/inbox/hours/{channelId}`) */
+    public function hoursSave(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inboxIntel.hours.save', $input, $options);
+    }
+
+    /** What is known about a conversation (`GET /inbox/{id}/insights`) */
+    public function insights(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inboxIntel.insights', $input, $options);
+    }
+
+    /** Inbox routing rules, in order (`GET /settings/inbox/routing`) */
+    public function routingList(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inboxIntel.routing.list', $input, $options);
+    }
+
+    /** Replace the inbox routing rules (`PUT /settings/inbox/routing`) */
+    public function routingSave(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inboxIntel.routing.save', $input, $options);
+    }
+
+    /** Correct the reading of a message (`PATCH /inbox/{id}/messages/{messageId}/signal`) */
+    public function setSignal(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inboxIntel.setSignal', $input, $options);
+    }
+
+    /** The inbox's settings (`GET /settings/inbox`) */
+    public function settingsGet(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inboxIntel.settings.get', $input, $options);
+    }
+
+    /** Change the inbox's settings (`PUT /settings/inbox`) */
+    public function settingsSave(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inboxIntel.settings.save', $input, $options);
+    }
+
     /** Inbox numbers: volume, reply times, SLA breaches, sentiment, comment score (`GET /analytics/inbox`) */
     public function stats(array $input = [], array $options = []): mixed
     {
         return $this->client->call('inboxIntel.stats', $input, $options);
+    }
+
+    /** Inbox numbers as CSV (`GET /inbox/stats/csv`) */
+    public function statsCsv(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inboxIntel.statsCsv', $input, $options);
+    }
+
+    /** Suggest a reply in the workspace's voice, from its knowledge base (`POST /inbox/{id}/suggest`) */
+    public function suggest(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inboxIntel.suggest', $input, $options);
+    }
+
+    /** Summarise a long conversation (`POST /inbox/{id}/summary`) */
+    public function summary(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inboxIntel.summary', $input, $options);
+    }
+
+    /** Inbox teams and their members (`GET /settings/inbox/teams`) */
+    public function teamsList(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inboxIntel.teams.list', $input, $options);
+    }
+
+    /** Delete an inbox team (`DELETE /settings/inbox/teams/{id}`) */
+    public function teamsRemove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inboxIntel.teams.remove', $input, $options);
+    }
+
+    /** Create a team, or with `id` change one (`POST /settings/inbox/teams`) */
+    public function teamsSave(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inboxIntel.teams.save', $input, $options);
+    }
+
+    /** Group a period's comments into topics (`POST /inbox/themes`) */
+    public function themes(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inboxIntel.themes', $input, $options);
+    }
+
+    /** Translate one incoming message (`POST /inbox/{id}/messages/{messageId}/translate`) */
+    public function translate(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('inboxIntel.translate', $input, $options);
     }
 }
 
@@ -1121,6 +3045,74 @@ final class Info
     public function postAnalytics(array $input = [], array $options = []): mixed
     {
         return $this->client->call('info.postAnalytics', $input, $options);
+    }
+}
+
+/** Operations of `knowledge`. Each takes the flat input (path, query and body fields together). */
+final class Knowledge
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Add a question and answer (`POST /settings/knowledge/faqs`) */
+    public function addFaq(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('knowledge.addFaq', $input, $options);
+    }
+
+    /** Add a TXT, MD or DOCX file (`POST /settings/knowledge/files`) */
+    public function addFile(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('knowledge.addFile', $input, $options);
+    }
+
+    /** Add a guidance or escalation rule (`POST /settings/knowledge/rules`) */
+    public function addRule(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('knowledge.addRule', $input, $options);
+    }
+
+    /** Add a web page, read now and every week (`POST /settings/knowledge/sites`) */
+    public function addSite(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('knowledge.addSite', $input, $options);
+    }
+
+    /** Try the knowledge base on a question (`GET /settings/knowledge/ask`) */
+    public function ask(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('knowledge.ask', $input, $options);
+    }
+
+    /** Get one knowledge entry with its text (`GET /settings/knowledge/{id}`) */
+    public function get(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('knowledge.get', $input, $options);
+    }
+
+    /** List the AI knowledge base (`GET /settings/knowledge`) */
+    public function list(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('knowledge.list', $input, $options);
+    }
+
+    /** Read a website entry again (`POST /settings/knowledge/{id}/refresh`) */
+    public function refresh(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('knowledge.refresh', $input, $options);
+    }
+
+    /** Delete a knowledge entry (`DELETE /settings/knowledge/{id}`) */
+    public function remove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('knowledge.remove', $input, $options);
+    }
+
+    /** Rewrite a question or rule (`PATCH /settings/knowledge/{id}`) */
+    public function update(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('knowledge.update', $input, $options);
     }
 }
 
@@ -1145,6 +3137,18 @@ final class Links
     {
     }
 
+    /** Claim a custom short-link domain (`POST /links/domains`) */
+    public function addDomain(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('links.addDomain', $input, $options);
+    }
+
+    /** Connect a shortener account (`POST /links/shorteners`) */
+    public function connectShortener(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('links.connectShortener', $input, $options);
+    }
+
     /** Create a short link that is not tied to a post (`POST /links`) */
     public function create(array $input = [], array $options = []): mixed
     {
@@ -1163,10 +3167,260 @@ final class Links
         return $this->client->call('links.remove', $input, $options);
     }
 
+    /** Remove a custom short-link domain or its claim (`DELETE /links/domains/{host}`) */
+    public function removeDomain(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('links.removeDomain', $input, $options);
+    }
+
+    /** Disconnect a shortener (`DELETE /links/shorteners/{id}`) */
+    public function removeShortener(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('links.removeShortener', $input, $options);
+    }
+
+    /** Choose the shortener one channel's links go through (`PUT /links/channels/{channelId}/shortener`) */
+    public function setChannelShortener(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('links.setChannelShortener', $input, $options);
+    }
+
+    /** Set or clear one channel's UTM template (`PUT /links/channels/{channelId}/utm`) */
+    public function setChannelUtm(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('links.setChannelUtm', $input, $options);
+    }
+
+    /** Link settings: shortening, UTM templates, shorteners and custom domains (`GET /links/settings`) */
+    public function settings(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('links.settings', $input, $options);
+    }
+
+    /** List the branded domains a shortener token can use (`POST /links/shorteners/domains`) */
+    public function shortenerDomains(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('links.shortenerDomains', $input, $options);
+    }
+
+    /** List connected shorteners (Bitly, Rebrandly, Dub, Short.io) (`GET /links/shorteners`) */
+    public function shorteners(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('links.shorteners', $input, $options);
+    }
+
     /** Clicks per day and referrer, for one link or all of them (`GET /links/stats`) */
     public function stats(array $input = [], array $options = []): mixed
     {
         return $this->client->call('links.stats', $input, $options);
+    }
+
+    /** Change the workspace's link settings (`PATCH /links/settings`) */
+    public function updateSettings(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('links.updateSettings', $input, $options);
+    }
+
+    /** Verify a claimed domain by its DNS records (`POST /links/domains/{host}/verify`) */
+    public function verifyDomain(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('links.verifyDomain', $input, $options);
+    }
+}
+
+/** Operations of `listening`. Each takes the flat input (path, query and body fields together). */
+final class Listening
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Reply to, like or repost a hit (`POST /listening/hits/{id}/act`) */
+    public function actHit(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('listening.actHit', $input, $options);
+    }
+
+    /** Reply to, like, repost or skip a watched post (`POST /listening/feed/{id}/act`) */
+    public function actPost(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('listening.actPost', $input, $options);
+    }
+
+    /** Add an account to a watch list (`POST /listening/lists/{listId}/accounts`) */
+    public function addAccount(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('listening.addAccount', $input, $options);
+    }
+
+    /** Draft a reply to a hit (`POST /listening/hits/{id}/draft`) */
+    public function draftHit(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('listening.draftHit', $input, $options);
+    }
+
+    /** Draft a reply to a watched post (`POST /listening/feed/{id}/draft`) */
+    public function draftPost(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('listening.draftPost', $input, $options);
+    }
+
+    /** The engagement feed (`GET /listening/feed`) */
+    public function feed(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('listening.feed', $input, $options);
+    }
+
+    /** Move a hit to the inbox (`POST /listening/hits/{id}/inbox`) */
+    public function hitToInbox(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('listening.hitToInbox', $input, $options);
+    }
+
+    /** List listening hits (`GET /listening/hits`) */
+    public function hits(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('listening.hits', $input, $options);
+    }
+
+    /** List watch lists (`GET /listening/lists`) */
+    public function lists(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('listening.lists', $input, $options);
+    }
+
+    /** List the networks listening can search (`GET /listening/networks`) */
+    public function networks(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('listening.networks', $input, $options);
+    }
+
+    /** List saved listening searches (`GET /listening/queries`) */
+    public function queries(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('listening.queries', $input, $options);
+    }
+
+    /** Refresh the engagement feed (`POST /listening/feed/refresh`) */
+    public function refreshFeed(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('listening.refreshFeed', $input, $options);
+    }
+
+    /** Remove an account from its watch list (`DELETE /listening/accounts/{id}`) */
+    public function removeAccount(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('listening.removeAccount', $input, $options);
+    }
+
+    /** Delete a watch list (`DELETE /listening/lists/{id}`) */
+    public function removeList(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('listening.removeList', $input, $options);
+    }
+
+    /** Delete a saved search (`DELETE /listening/queries/{id}`) */
+    public function removeQuery(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('listening.removeQuery', $input, $options);
+    }
+
+    /** Run a saved search now (`POST /listening/queries/{id}/run`) */
+    public function runQuery(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('listening.runQuery', $input, $options);
+    }
+
+    /** Create or update a watch list (`POST /listening/lists`) */
+    public function saveList(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('listening.saveList', $input, $options);
+    }
+
+    /** Create or update a saved listening search (`POST /listening/queries`) */
+    public function saveQuery(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('listening.saveQuery', $input, $options);
+    }
+
+    /** Mark a watched account as key (`PATCH /listening/accounts/{id}`) */
+    public function setAccount(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('listening.setAccount', $input, $options);
+    }
+
+    /** Set the state of hits (`POST /listening/hits/state`) */
+    public function setHitState(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('listening.setHitState', $input, $options);
+    }
+
+    /** Mention volume per day (`GET /listening/volume`) */
+    public function volume(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('listening.volume', $input, $options);
+    }
+}
+
+/** Operations of `lists`. Each takes the flat input (path, query and body fields together). */
+final class Lists
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Add posts to a content list (`POST /publishing/lists/{id}/items`) */
+    public function addItems(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('lists.addItems', $input, $options);
+    }
+
+    /** Export a content list as CSV (`GET /publishing/lists/{id}/export`) */
+    public function exportCsv(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('lists.exportCsv', $input, $options);
+    }
+
+    /** List a content list's items (`GET /publishing/lists/{id}/items`) */
+    public function items(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('lists.items', $input, $options);
+    }
+
+    /** List content lists (`GET /publishing/lists`) */
+    public function list(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('lists.list', $input, $options);
+    }
+
+    /** Delete a content list and its items (`DELETE /publishing/lists/{id}`) */
+    public function remove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('lists.remove', $input, $options);
+    }
+
+    /** Delete one item of a content list (`DELETE /publishing/lists/items/{itemId}`) */
+    public function removeItem(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('lists.removeItem', $input, $options);
+    }
+
+    /** Reorder a content list (`PUT /publishing/lists/{id}/order`) */
+    public function reorder(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('lists.reorder', $input, $options);
+    }
+
+    /** Create or update a content list (`POST /publishing/lists`) */
+    public function save(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('lists.save', $input, $options);
+    }
+
+    /** Change one item of a content list (`PATCH /publishing/lists/items/{itemId}`) */
+    public function updateItem(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('lists.updateItem', $input, $options);
     }
 }
 
@@ -1220,6 +3474,12 @@ final class Media
     {
         return $this->client->call('media.update', $input, $options);
     }
+
+    /** Storage used and allowed (`GET /media/storage`) */
+    public function usage(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('media.usage', $input, $options);
+    }
 }
 
 /** Operations of `mediaJobs`. Each takes the flat input (path, query and body fields together). */
@@ -1227,6 +3487,12 @@ final class MediaJobs
 {
     public function __construct(private readonly Client $client)
     {
+    }
+
+    /** Files with work under way or failed (`GET /media/processing`) */
+    public function active(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('mediaJobs.active', $input, $options);
     }
 
     /** Convert a file to fit a platform's media limits (`POST /media/{id}/adjust`) */
@@ -1265,6 +3531,12 @@ final class MediaJobs
         return $this->client->call('mediaJobs.job', $input, $options);
     }
 
+    /** List the newest editing jobs (`GET /media/jobs`) */
+    public function jobs(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('mediaJobs.jobs', $input, $options);
+    }
+
     /** Choose a video's preview picture (`POST /media/{id}/thumbnail`) */
     public function setThumbnail(array $input = [], array $options = []): mixed
     {
@@ -1297,10 +3569,22 @@ final class MediaOrganise
         return $this->client->call('mediaOrganise.files.move', $input, $options);
     }
 
+    /** Star a file, or set its note, caption, credit, source or expiry (`PATCH /media/{id}/meta`) */
+    public function filesSetMeta(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('mediaOrganise.files.setMeta', $input, $options);
+    }
+
     /** List what uses a media file (`GET /media/{id}/usage`) */
     public function filesUsedBy(array $input = [], array $options = []): mixed
     {
         return $this->client->call('mediaOrganise.files.usedBy', $input, $options);
+    }
+
+    /** Copy a folder to another client (`POST /media/folders/{id}/clone`) */
+    public function foldersClone(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('mediaOrganise.folders.clone', $input, $options);
     }
 
     /** Create a media folder (`POST /media/folders`) */
@@ -1352,11 +3636,43 @@ final class MediaOrganise
     }
 }
 
+/** Operations of `mediaSubmit`. Each takes the flat input (path, query and body fields together). */
+final class MediaSubmit
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Make an upload link for contributors (`POST /media/submit-links`) */
+    public function create(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('mediaSubmit.create', $input, $options);
+    }
+
+    /** List upload links for contributors (`GET /media/submit-links`) */
+    public function list(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('mediaSubmit.list', $input, $options);
+    }
+
+    /** Switch off an upload link (`DELETE /media/submit-links/{id}`) */
+    public function revoke(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('mediaSubmit.revoke', $input, $options);
+    }
+}
+
 /** Operations of `members`. Each takes the flat input (path, query and body fields together). */
 final class Members
 {
     public function __construct(private readonly Client $client)
     {
+    }
+
+    /** Short handles for members without a name (`GET /members/handles`) */
+    public function handles(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('members.handles', $input, $options);
     }
 
     /** List the workspace's members (`GET /members`) */
@@ -1399,10 +3715,40 @@ final class Notifications
         return $this->client->call('notifications.feed', $input, $options);
     }
 
+    /** Get the caller's email alerts (`GET /notifications/alerts`) */
+    public function get(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('notifications.get', $input, $options);
+    }
+
     /** Mark every notification as read (`POST /notifications/read`) */
     public function markRead(array $input = [], array $options = []): mixed
     {
         return $this->client->call('notifications.markRead', $input, $options);
+    }
+
+    /** Get the caller's notification matrix (`GET /notifications/matrix`) */
+    public function matrix(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('notifications.matrix', $input, $options);
+    }
+
+    /** Switch one email alert for the caller (`PUT /notifications/alerts/{kind}`) */
+    public function setAlert(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('notifications.setAlert', $input, $options);
+    }
+
+    /** Set one row of the caller's notification matrix (`PUT /notifications/matrix/{kind}`) */
+    public function setRoute(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('notifications.setRoute', $input, $options);
+    }
+
+    /** Count the caller's unread notifications (`GET /notifications/unread`) */
+    public function unread(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('notifications.unread', $input, $options);
     }
 }
 
@@ -1429,6 +3775,80 @@ final class Pause
     public function resume(array $input = [], array $options = []): mixed
     {
         return $this->client->call('pause.resume', $input, $options);
+    }
+}
+
+/** Operations of `planning`. Each takes the flat input (path, query and body fields together). */
+final class Planning
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Subscribe to an external calendar (iCal) (`POST /publishing/calendars`) */
+    public function calendarAdd(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('planning.calendarAdd', $input, $options);
+    }
+
+    /** Fetch a calendar again now (`POST /publishing/calendars/{id}/refresh`) */
+    public function calendarRefresh(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('planning.calendarRefresh', $input, $options);
+    }
+
+    /** Unsubscribe from a calendar (`DELETE /publishing/calendars/{id}`) */
+    public function calendarRemove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('planning.calendarRemove', $input, $options);
+    }
+
+    /** Rename, recolour or hide a calendar (`PATCH /publishing/calendars/{id}`) */
+    public function calendarUpdate(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('planning.calendarUpdate', $input, $options);
+    }
+
+    /** List subscribed external calendars (`GET /publishing/calendars`) */
+    public function calendars(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('planning.calendars', $input, $options);
+    }
+
+    /** Calendar events besides posts (`GET /publishing/calendar`) */
+    public function events(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('planning.events', $input, $options);
+    }
+
+    /** Holiday countries shown on the calendar (`GET /publishing/holidays`) */
+    public function holidays(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('planning.holidays', $input, $options);
+    }
+
+    /** Choose holiday countries (`PUT /publishing/holidays`) */
+    public function holidaysSet(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('planning.holidaysSet', $input, $options);
+    }
+
+    /** Which media files posts already use (`GET /media/used`) */
+    public function mediaUsed(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('planning.mediaUsed', $input, $options);
+    }
+
+    /** Delete a calendar note (`DELETE /publishing/notes/{id}`) */
+    public function noteRemove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('planning.noteRemove', $input, $options);
+    }
+
+    /** Create or update a calendar note (`POST /publishing/notes`) */
+    public function noteSave(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('planning.noteSave', $input, $options);
     }
 }
 
@@ -1496,6 +3916,20 @@ final class PostNotes
     }
 }
 
+/** Operations of `postRepost`. Each takes the flat input (path, query and body fields together). */
+final class PostRepost
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Post a published Instagram reel again with a new cover (`POST /posts/{id}/targets/{targetId}/repost`) */
+    public function repost(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('postRepost.repost', $input, $options);
+    }
+}
+
 /** Operations of `postRules`. Each takes the flat input (path, query and body fields together). */
 final class PostRules
 {
@@ -1507,6 +3941,24 @@ final class PostRules
     public function get(array $input = [], array $options = []): mixed
     {
         return $this->client->call('postRules.get', $input, $options);
+    }
+
+    /** Delete a custom post field (`DELETE /settings/post-fields/{id}`) */
+    public function removeField(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('postRules.removeField', $input, $options);
+    }
+
+    /** Set the workspace's post rules (`PUT /settings/post-rules`) */
+    public function save(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('postRules.save', $input, $options);
+    }
+
+    /** Create or update a custom post field (`POST /settings/post-fields`) */
+    public function saveField(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('postRules.saveField', $input, $options);
     }
 
     /** Set the custom fields of a post (`PUT /posts/{postId}/fields`) */
@@ -1542,6 +3994,12 @@ final class PostTags
     {
         return $this->client->call('postTags.add', $input, $options);
     }
+
+    /** Take a tag off many posts, whatever their status (`POST /tags/{tagId}/posts/remove`) */
+    public function remove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('postTags.remove', $input, $options);
+    }
 }
 
 /** Operations of `posts`. Each takes the flat input (path, query and body fields together). */
@@ -1549,6 +4007,12 @@ final class Posts
 {
     public function __construct(private readonly Client $client)
     {
+    }
+
+    /** The publish attempts of one channel of a post (`GET /posts/{id}/targets/{targetId}/attempts`) */
+    public function attempts(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('posts.attempts', $input, $options);
     }
 
     /** Create or update up to 100 posts in one call (`POST /posts/bulk`) */
@@ -1593,6 +4057,12 @@ final class Posts
         return $this->client->call('posts.patch', $input, $options);
     }
 
+    /** How each channel will show a post (`GET /posts/{id}/preview`) */
+    public function preview(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('posts.preview', $input, $options);
+    }
+
     /** Move a post to the trash, or remove it from some of its channels (`DELETE /posts/{id}`) */
     public function remove(array $input = [], array $options = []): mixed
     {
@@ -1627,6 +4097,38 @@ final class Posts
     public function validate(array $input = [], array $options = []): mixed
     {
         return $this->client->call('posts.validate', $input, $options);
+    }
+}
+
+/** Operations of `preferences`. Each takes the flat input (path, query and body fields together). */
+final class Preferences
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Get the caller's own display and quiet-hour choices (`GET /notifications/preferences`) */
+    public function get(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('preferences.get', $input, $options);
+    }
+
+    /** Set the caller's own timezone and clock (`PUT /notifications/preferences/display`) */
+    public function set(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('preferences.set', $input, $options);
+    }
+
+    /** Set the caller's interface language (`PUT /notifications/preferences/language`) */
+    public function setLanguage(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('preferences.setLanguage', $input, $options);
+    }
+
+    /** Set the caller's quiet hours and mail switch (`PUT /notifications/preferences/quiet-hours`) */
+    public function setNotify(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('preferences.setNotify', $input, $options);
     }
 }
 
@@ -1702,6 +4204,12 @@ final class Queue
     {
         return $this->client->call('queue.status', $input, $options);
     }
+
+    /** Time zones of the channels' queues (`GET /slots/zones`) */
+    public function zones(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('queue.zones', $input, $options);
+    }
 }
 
 /** Operations of `recurring`. Each takes the flat input (path, query and body fields together). */
@@ -1721,6 +4229,12 @@ final class Recurring
     public function list(array $input = [], array $options = []): mixed
     {
         return $this->client->call('recurring.list', $input, $options);
+    }
+
+    /** Preview the next occurrences of each series (`GET /posts/series/next`) */
+    public function next(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('recurring.next', $input, $options);
     }
 
     /** Skip the next occurrence, end a series, or delete it (`DELETE /posts/series/{id}`) */
@@ -1743,6 +4257,36 @@ final class Reports
     {
     }
 
+    /** Get a report's layout as blocks (`GET /reports/{id}/blocks`) */
+    public function blocksOf(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('reports.blocksOf', $input, $options);
+    }
+
+    /** Make a PPTX or XLSX of a run (`POST /reports/runs/{runId}/files`) */
+    public function fileMake(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('reports.fileMake', $input, $options);
+    }
+
+    /** Delete a generated report file (`DELETE /reports/files/{id}`) */
+    public function fileRemove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('reports.fileRemove', $input, $options);
+    }
+
+    /** List generated report files (`GET /reports/files`) */
+    public function files(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('reports.files', $input, $options);
+    }
+
+    /** Draft a report layout from a sentence (`POST /reports/layout-from-prompt`) */
+    public function fromPrompt(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('reports.fromPrompt', $input, $options);
+    }
+
     /** Generate a report now (`POST /reports/{id}/generate`) */
     public function generate(array $input = [], array $options = []): mixed
     {
@@ -1755,10 +4299,84 @@ final class Reports
         return $this->client->call('reports.list', $input, $options);
     }
 
+    /** Delete a report (`DELETE /reports/{id}`) */
+    public function remove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('reports.remove', $input, $options);
+    }
+
+    /** Withdraw a run's public link (`DELETE /reports/runs/{runId}/share`) */
+    public function revoke(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('reports.revoke', $input, $options);
+    }
+
     /** List generated reports, newest first (`GET /reports/runs`) */
     public function runs(array $input = [], array $options = []): mixed
     {
         return $this->client->call('reports.runs', $input, $options);
+    }
+
+    /** Create or update a report (`POST /reports`) */
+    public function save(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('reports.save', $input, $options);
+    }
+
+    /** Make a public link to a run (`POST /reports/runs/{runId}/share`) */
+    public function share(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('reports.share', $input, $options);
+    }
+
+    /** Draft the takeaways of a report (`POST /reports/{id}/summary`) */
+    public function summarise(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('reports.summarise', $input, $options);
+    }
+
+    /** Delete a saved template (`DELETE /reports/templates/{id}`) */
+    public function templateRemove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('reports.templateRemove', $input, $options);
+    }
+
+    /** Save a layout as a template (`POST /reports/templates`) */
+    public function templateSave(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('reports.templateSave', $input, $options);
+    }
+
+    /** List report templates (`GET /reports/templates`) */
+    public function templates(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('reports.templates', $input, $options);
+    }
+
+    /** Mail the report to yourself (`POST /reports/{id}/test-send`) */
+    public function testSend(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('reports.testSend', $input, $options);
+    }
+}
+
+/** Operations of `research`. Each takes the flat input (path, query and body fields together). */
+final class Research
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Check how a headline shows in search results (`POST /ai/research/headline`) */
+    public function headline(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('research.headline', $input, $options);
+    }
+
+    /** Research a topic's keywords, questions and hashtags (`POST /ai/research/topic`) */
+    public function topic(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('research.topic', $input, $options);
     }
 }
 
@@ -1805,6 +4423,26 @@ final class SetTemplates
     public function save(array $input = [], array $options = []): mixed
     {
         return $this->client->call('setTemplates.save', $input, $options);
+    }
+}
+
+/** Operations of `settings`. Each takes the flat input (path, query and body fields together). */
+final class Settings
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Get the workspace's scheduling settings (`GET /settings`) */
+    public function get(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('settings.get', $input, $options);
+    }
+
+    /** Change the workspace's scheduling settings (`PATCH /settings`) */
+    public function update(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('settings.update', $input, $options);
     }
 }
 
@@ -1892,6 +4530,32 @@ final class Snippets
     }
 }
 
+/** Operations of `stock`. Each takes the flat input (path, query and body fields together). */
+final class Stock
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Import a stock result into the library (`POST /media/stock`) */
+    public function attach(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('stock.attach', $input, $options);
+    }
+
+    /** Search stock media (`GET /media/stock`) */
+    public function search(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('stock.search', $input, $options);
+    }
+
+    /** List stock media sources (`GET /media/stock/sources`) */
+    public function sources(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('stock.sources', $input, $options);
+    }
+}
+
 /** Operations of `tags`. Each takes the flat input (path, query and body fields together). */
 final class Tags
 {
@@ -1954,6 +4618,32 @@ final class Tasks
     {
         return $this->client->call('tasks.update', $input, $options);
     }
+
+    /** What is waiting for the caller (`GET /posts/waiting`) */
+    public function waiting(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('tasks.waiting', $input, $options);
+    }
+}
+
+/** Operations of `ugc`. Each takes the flat input (path, query and body fields together). */
+final class Ugc
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Find public Instagram posts to reuse (`GET /media/ugc`) */
+    public function find(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('ugc.find', $input, $options);
+    }
+
+    /** Save a public post's media to the library (`POST /media/ugc`) */
+    public function save(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('ugc.save', $input, $options);
+    }
 }
 
 /** Operations of `usage`. Each takes the flat input (path, query and body fields together). */
@@ -1963,10 +4653,42 @@ final class Usage
     {
     }
 
+    /** The workspace's X credits balance and what one X post costs (`GET /usage/credits`) */
+    public function credits(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('usage.credits', $input, $options);
+    }
+
     /** The workspace's plan and what it has used of each limit (`GET /usage`) */
     public function get(array $input = [], array $options = []): mixed
     {
         return $this->client->call('usage.get', $input, $options);
+    }
+}
+
+/** Operations of `views`. Each takes the flat input (path, query and body fields together). */
+final class Views
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** List saved views (`GET /posts/views`) */
+    public function list(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('views.list', $input, $options);
+    }
+
+    /** Delete a saved view (`DELETE /posts/views/{id}`) */
+    public function remove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('views.remove', $input, $options);
+    }
+
+    /** Create or update a saved view (`POST /posts/views`) */
+    public function save(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('views.save', $input, $options);
     }
 }
 
@@ -1983,10 +4705,28 @@ final class Watermarks
         return $this->client->call('watermarks.apply', $input, $options);
     }
 
+    /** Set which watermark a channel stamps automatically (`PUT /settings/watermarks/channels/{channelId}`) */
+    public function assign(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('watermarks.assign', $input, $options);
+    }
+
     /** List the saved watermarks (`GET /media/watermarks`) */
     public function list(array $input = [], array $options = []): mixed
     {
         return $this->client->call('watermarks.list', $input, $options);
+    }
+
+    /** Delete a watermark (`DELETE /settings/watermarks/{id}`) */
+    public function remove(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('watermarks.remove', $input, $options);
+    }
+
+    /** Create or update a watermark (`POST /settings/watermarks`) */
+    public function save(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('watermarks.save', $input, $options);
     }
 }
 
@@ -2052,117 +4792,213 @@ final class Webhooks
     }
 }
 
+/** Operations of `workspaceDeletion`. Each takes the flat input (path, query and body fields together). */
+final class WorkspaceDeletion
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** Whether the workspace is scheduled for deletion (`GET /settings/deletion`) */
+    public function get(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('workspaceDeletion.get', $input, $options);
+    }
+}
+
+/** Operations of `xCredits`. Each takes the flat input (path, query and body fields together). */
+final class XCredits
+{
+    public function __construct(private readonly Client $client)
+    {
+    }
+
+    /** X credits: balance, prices and the latest entries (`GET /usage/credits/entries`) */
+    public function status(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('xCredits.status', $input, $options);
+    }
+}
+
 /** Adds one public property per group to the client. */
 trait Groups
 {
+    public readonly Access $access;
     public readonly Advocacy $advocacy;
     public readonly Agent $agent;
     public readonly Ai $ai;
     public readonly AiTools $aiTools;
+    public readonly AiWriting $aiWriting;
     public readonly Analytics $analytics;
     public readonly AnalyticsPrefs $analyticsPrefs;
     public readonly Approvals $approvals;
+    public readonly Audit $audit;
     public readonly Automations $automations;
+    public readonly Billing $billing;
     public readonly Bio $bio;
+    public readonly Board $board;
+    public readonly BrandKit $brandKit;
+    public readonly Branding $branding;
     public readonly Broadcasts $broadcasts;
     public readonly Bulk $bulk;
+    public readonly Campaigns $campaigns;
+    public readonly ChannelMove $channelMove;
     public readonly ChannelSets $channelSets;
     public readonly Channels $channels;
     public readonly Clients $clients;
     public readonly Comments $comments;
     public readonly Competitors $competitors;
+    public readonly Compose $compose;
+    public readonly ComposePrefs $composePrefs;
     public readonly Connections $connections;
+    public readonly Contacts $contacts;
     public readonly Designs $designs;
+    public readonly Destinations $destinations;
+    public readonly Developers $developers;
+    public readonly Drips $drips;
     public readonly Embed $embed;
+    public readonly Evergreen $evergreen;
     public readonly Feeds $feeds;
+    public readonly Flags $flags;
+    public readonly Ga $ga;
+    public readonly Handoff $handoff;
+    public readonly Home $home;
     public readonly Ideas $ideas;
     public readonly Inbox $inbox;
     public readonly InboxIntel $inboxIntel;
     public readonly Info $info;
+    public readonly Knowledge $knowledge;
     public readonly Limits $limits;
     public readonly Links $links;
+    public readonly Listening $listening;
+    public readonly Lists $lists;
     public readonly Lookup $lookup;
     public readonly Media $media;
     public readonly MediaJobs $mediaJobs;
     public readonly MediaOrganise $mediaOrganise;
+    public readonly MediaSubmit $mediaSubmit;
     public readonly Members $members;
     public readonly Mentions $mentions;
     public readonly Notifications $notifications;
     public readonly Pause $pause;
+    public readonly Planning $planning;
     public readonly PostHistory $postHistory;
     public readonly PostNotes $postNotes;
+    public readonly PostRepost $postRepost;
     public readonly PostRules $postRules;
     public readonly PostStats $postStats;
     public readonly PostTags $postTags;
     public readonly Posts $posts;
+    public readonly Preferences $preferences;
     public readonly Queue $queue;
     public readonly Recurring $recurring;
     public readonly Reports $reports;
+    public readonly Research $research;
     public readonly ReviewLinks $reviewLinks;
     public readonly SetTemplates $setTemplates;
+    public readonly Settings $settings;
     public readonly Signatures $signatures;
     public readonly Slots $slots;
     public readonly Snippets $snippets;
+    public readonly Stock $stock;
     public readonly Tags $tags;
     public readonly Tasks $tasks;
+    public readonly Ugc $ugc;
     public readonly Usage $usage;
+    public readonly Views $views;
     public readonly Watermarks $watermarks;
     public readonly Webhooks $webhooks;
+    public readonly WorkspaceDeletion $workspaceDeletion;
+    public readonly XCredits $xCredits;
 
     private function initGroups(): void
     {
+        $this->access = new Access($this);
         $this->advocacy = new Advocacy($this);
         $this->agent = new Agent($this);
         $this->ai = new Ai($this);
         $this->aiTools = new AiTools($this);
+        $this->aiWriting = new AiWriting($this);
         $this->analytics = new Analytics($this);
         $this->analyticsPrefs = new AnalyticsPrefs($this);
         $this->approvals = new Approvals($this);
+        $this->audit = new Audit($this);
         $this->automations = new Automations($this);
+        $this->billing = new Billing($this);
         $this->bio = new Bio($this);
+        $this->board = new Board($this);
+        $this->brandKit = new BrandKit($this);
+        $this->branding = new Branding($this);
         $this->broadcasts = new Broadcasts($this);
         $this->bulk = new Bulk($this);
+        $this->campaigns = new Campaigns($this);
+        $this->channelMove = new ChannelMove($this);
         $this->channelSets = new ChannelSets($this);
         $this->channels = new Channels($this);
         $this->clients = new Clients($this);
         $this->comments = new Comments($this);
         $this->competitors = new Competitors($this);
+        $this->compose = new Compose($this);
+        $this->composePrefs = new ComposePrefs($this);
         $this->connections = new Connections($this);
+        $this->contacts = new Contacts($this);
         $this->designs = new Designs($this);
+        $this->destinations = new Destinations($this);
+        $this->developers = new Developers($this);
+        $this->drips = new Drips($this);
         $this->embed = new Embed($this);
+        $this->evergreen = new Evergreen($this);
         $this->feeds = new Feeds($this);
+        $this->flags = new Flags($this);
+        $this->ga = new Ga($this);
+        $this->handoff = new Handoff($this);
+        $this->home = new Home($this);
         $this->ideas = new Ideas($this);
         $this->inbox = new Inbox($this);
         $this->inboxIntel = new InboxIntel($this);
         $this->info = new Info($this);
+        $this->knowledge = new Knowledge($this);
         $this->limits = new Limits($this);
         $this->links = new Links($this);
+        $this->listening = new Listening($this);
+        $this->lists = new Lists($this);
         $this->lookup = new Lookup($this);
         $this->media = new Media($this);
         $this->mediaJobs = new MediaJobs($this);
         $this->mediaOrganise = new MediaOrganise($this);
+        $this->mediaSubmit = new MediaSubmit($this);
         $this->members = new Members($this);
         $this->mentions = new Mentions($this);
         $this->notifications = new Notifications($this);
         $this->pause = new Pause($this);
+        $this->planning = new Planning($this);
         $this->postHistory = new PostHistory($this);
         $this->postNotes = new PostNotes($this);
+        $this->postRepost = new PostRepost($this);
         $this->postRules = new PostRules($this);
         $this->postStats = new PostStats($this);
         $this->postTags = new PostTags($this);
         $this->posts = new Posts($this);
+        $this->preferences = new Preferences($this);
         $this->queue = new Queue($this);
         $this->recurring = new Recurring($this);
         $this->reports = new Reports($this);
+        $this->research = new Research($this);
         $this->reviewLinks = new ReviewLinks($this);
         $this->setTemplates = new SetTemplates($this);
+        $this->settings = new Settings($this);
         $this->signatures = new Signatures($this);
         $this->slots = new Slots($this);
         $this->snippets = new Snippets($this);
+        $this->stock = new Stock($this);
         $this->tags = new Tags($this);
         $this->tasks = new Tasks($this);
+        $this->ugc = new Ugc($this);
         $this->usage = new Usage($this);
+        $this->views = new Views($this);
         $this->watermarks = new Watermarks($this);
         $this->webhooks = new Webhooks($this);
+        $this->workspaceDeletion = new WorkspaceDeletion($this);
+        $this->xCredits = new XCredits($this);
     }
 }

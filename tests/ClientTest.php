@@ -144,6 +144,63 @@ final class ClientTest extends TestCase
         $this->assertStringContainsString('filename="a_b.png"', $r['body']);
     }
 
+    public function testPagesFollowsXNextCursor(): void
+    {
+        $t = new FakeTransport([
+            ['status' => 200, 'headers' => ['x-next-cursor' => 'n1'], 'body' => '[{"id":"a"}]'],
+            self::ok([]),
+        ]);
+        $ids = [];
+        foreach ($this->client($t)->pages('posts.list', ['limit' => 2]) as $p) {
+            $ids[] = $p['id'];
+        }
+        $this->assertSame(['a'], $ids);
+        $this->assertStringContainsString('cursor=n1', $t->seen[1]['url']);
+    }
+
+    public function testWaitUntilSettled(): void
+    {
+        $t = new FakeTransport([self::ok(['status' => 'scheduled']), self::ok(['status' => 'partial'])]);
+        $c = $this->client($t, 2, $slept);
+        $this->assertSame('partial', $c->waitUntilSettled('p1')['status']);
+        $this->assertSame([2.0], $slept);
+    }
+
+    public function testWaitForMediaWaitsOut404(): void
+    {
+        $t = new FakeTransport([['status' => 404, 'body' => '{}'], self::ok(['id' => 'm1'])]);
+        $this->assertSame(['id' => 'm1'], $this->client($t)->waitForMedia('m1'));
+    }
+
+    public function testImportUrl(): void
+    {
+        $t = new FakeTransport([self::ok(['id' => 'm1'])]);
+        $this->client($t)->importUrl('https://x.test/a.png');
+        $this->assertSame('https://x.test/a.png', json_decode($t->seen[0]['body'], true)['url']);
+    }
+
+    public function testUploadFileResumesAfterA409(): void
+    {
+        $path = tempnam(sys_get_temp_dir(), 'up');
+        file_put_contents($path, 'abcdef');
+        $t = new FakeTransport([
+            self::ok(['id' => 'u1', 'chunkBytes' => 4, 'direct' => false]),
+            ['status' => 409, 'body' => '{"offset":2}'],
+            self::ok(['offset' => 6]),
+            self::ok(['id' => 'm1']),
+        ]);
+        $sent = [];
+        $out = $this->client($t)->uploadFile($path, ['onProgress' => function (array $p) use (&$sent): void {
+            $sent[] = $p['sent'];
+        }]);
+        unlink($path);
+        $this->assertSame(['id' => 'm1'], $out);
+        $this->assertSame([2, 6], $sent);
+        $this->assertSame('cdef', $t->seen[2]['body']);
+        $this->assertSame('2', $t->seen[2]['headers']['Upload-Offset']);
+        $this->assertSame('https://example.test/media/uploads/u1/complete', $t->seen[3]['url']);
+    }
+
     public function testMissingKeyFails(): void
     {
         putenv('INDRAVA_API_KEY');

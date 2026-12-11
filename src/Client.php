@@ -12,7 +12,7 @@ final class Client
 {
     use Resources\Groups;
 
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.2.0';
 
     private readonly string $apiKey;
     private readonly string $baseUrl;
@@ -127,12 +127,19 @@ final class Client
         $limit = $input['limit'] ?? 100;
         $input['limit'] = $limit;
         while (true) {
-            $page = $this->call($operation, $input);
+            [$method, $path] = self::buildRequest($operation, $input);
+            $res = $this->exchange($method, $this->baseUrl . '/api/v1' . $path, [], null);
+            $page = $this->decode($res);
             yield from $page;
-            if (count($page) < $limit) {
+            // the server says where the next page starts; an older one only fills the page
+            $next = $res['headers']['x-next-cursor'] ?? '';
+            if ($next !== '') {
+                $input['cursor'] = $next;
+            } elseif (count($page) < $limit) {
                 return;
+            } else {
+                $input['cursor'] = $page[count($page) - 1]['id'];
             }
-            $input['cursor'] = $page[count($page) - 1]['id'];
         }
     }
 
@@ -147,8 +154,148 @@ final class Client
         return $this->send('POST', $this->baseUrl . '/media/upload' . $query, ['Content-Type' => "multipart/form-data; boundary=$boundary"], $body);
     }
 
+    /**
+     * Adds a file of any size through the resumable upload, piece by piece (straight to the storage
+     * where the server offers it), going on from where it stopped after a dropped connection.
+     * `resume`: the `uploadId` of an upload started earlier (`onProgress` receives it).
+     *
+     * @param array{name?: string, clientId?: string, resume?: string, onProgress?: callable(array{uploadId: string, sent: int, size: int}): void} $options
+     */
+    public function uploadFile(string $path, array $options = []): mixed
+    {
+        $size = filesize($path);
+        $file = fopen($path, 'rb');
+        if ($size === false || $file === false) {
+            throw new \InvalidArgumentException("Cannot read $path");
+        }
+        try {
+            $base = $this->baseUrl . '/media/uploads';
+            $json = ['Content-Type' => 'application/json'];
+            if (isset($options['resume'])) {
+                $id = $options['resume'];
+                $offset = $this->send('GET', "$base/$id", [], null)['offset'];
+                $chunk = 16 * 1024 * 1024;
+                // a piece is 16 MB on every server so far; `direct` is found out by asking for a piece address
+                $probe = $this->exchange('GET', "$base/$id/part?offset=$offset", [], null);
+                $direct = $probe['status'] >= 200 && $probe['status'] < 300;
+            } else {
+                $made = $this->send('POST', $base, $json, json_encode(array_filter([
+                    'name' => $options['name'] ?? basename($path),
+                    'size' => $size,
+                    'clientId' => $options['clientId'] ?? null,
+                ], static fn ($v) => $v !== null), JSON_THROW_ON_ERROR));
+                [$id, $chunk, $direct, $offset] = [$made['id'], $made['chunkBytes'], $made['direct'], 0];
+            }
+            $failures = 0;
+            while ($offset < $size) {
+                fseek($file, $offset);
+                $piece = (string) fread($file, $chunk);
+                try {
+                    if ($direct) {
+                        $url = $this->send('GET', "$base/$id/part?offset=$offset", [], null)['url'];
+                        // a presigned address: our bearer must not go to the store
+                        $put = $this->transport->send('PUT', $url, [], $piece, $this->timeout);
+                        if ($put['status'] < 200 || $put['status'] >= 300) {
+                            throw new IndravaException($put['status'], ['message' => 'The storage refused a piece']);
+                        }
+                        $offset += strlen($piece);
+                    } else {
+                        $res = $this->exchange('PATCH', "$base/$id", [
+                            'Upload-Offset' => (string) $offset,
+                            'Content-Type' => 'application/offset+octet-stream',
+                        ], $piece);
+                        // 409: the server has more or less than we thought; it says how much
+                        $body = $res['status'] === 409 ? json_decode($res['body'], true) : $this->decode($res);
+                        $offset = $body['offset'] ?? $offset;
+                    }
+                    $failures = 0;
+                } catch (\Throwable $e) {
+                    if (($e instanceof IndravaException && $e->status < 500 && $e->status !== 429) || ++$failures > 5) {
+                        throw $e;
+                    }
+                    ($this->sleeper)(2 ** $failures);
+                    // where the server is now: a piece that arrived before the line dropped is not sent again
+                    $offset = $this->send('GET', "$base/$id", [], null)['offset'];
+                }
+                if (isset($options['onProgress'])) {
+                    ($options['onProgress'])(['uploadId' => $id, 'sent' => $offset, 'size' => $size]);
+                }
+            }
+            return $this->send('POST', "$base/$id/complete", [], null);
+        } finally {
+            fclose($file);
+        }
+    }
+
+    /**
+     * Adds a file from a public address (`POST /media/import`).
+     *
+     * @param array<string, mixed> $options
+     */
+    public function importUrl(string $url, array $options = []): mixed
+    {
+        return $this->call('media.importUrl', ['url' => $url] + $options);
+    }
+
+    /** The file once the library has it: waits while `GET /media/{id}` answers 404. */
+    public function waitForMedia(string $id, float $timeout = 600.0, float $interval = 2.0): mixed
+    {
+        return $this->waitFor("media $id", function () use ($id): mixed {
+            try {
+                return $this->call('media.get', ['id' => $id]);
+            } catch (IndravaException $e) {
+                if ($e->status === 404) {
+                    return null;
+                }
+                throw $e;
+            }
+        }, $timeout, $interval);
+    }
+
+    /**
+     * The post once every channel is done: published, failed, partly published, or a draft again after
+     * its `mediaAsync` files failed. Polls `GET /posts/{id}` with a growing pause (seconds).
+     *
+     * @throws \RuntimeException when `timeout` passes first
+     */
+    public function waitUntilSettled(string $postId, float $timeout = 600.0, float $interval = 2.0): mixed
+    {
+        return $this->waitFor("post $postId", function () use ($postId): mixed {
+            $p = $this->call('posts.get', ['id' => $postId]);
+            $settled = in_array($p['status'] ?? null, ['published', 'failed', 'partial'], true)
+                || (($p['status'] ?? null) === 'draft' && !empty($p['draftProblem']));
+            return $settled ? $p : null;
+        }, $timeout, $interval);
+    }
+
+    private function waitFor(string $what, callable $poll, float $timeout, float $wait): mixed
+    {
+        $until = microtime(true) + $timeout;
+        for (;; $wait = min($wait * 1.5, 30.0)) {
+            $found = $poll();
+            if ($found !== null) {
+                return $found;
+            }
+            if (microtime(true) + $wait > $until) {
+                throw new \RuntimeException("Timed out waiting for $what");
+            }
+            ($this->sleeper)($wait);
+        }
+    }
+
     /** @param array<string, string> $headers */
     private function send(string $method, string $url, array $headers, ?string $body): mixed
+    {
+        return $this->decode($this->exchange($method, $url, $headers, $body));
+    }
+
+    /**
+     * Sends with the bearer, retrying a 429 after its `Retry-After`.
+     *
+     * @param array<string, string> $headers
+     * @return array{status: int, headers: array<string, string>, body: string}
+     */
+    private function exchange(string $method, string $url, array $headers, ?string $body): array
     {
         $headers += [
             'Authorization' => 'Bearer ' . $this->apiKey,
@@ -157,26 +304,29 @@ final class Client
         ];
         for ($attempt = 0;; $attempt++) {
             $res = $this->transport->send($method, $url, $headers, $body, $this->timeout);
-            $decoded = null;
-            if ($res['body'] !== '') {
-                try {
-                    $decoded = json_decode($res['body'], true, 512, JSON_THROW_ON_ERROR);
-                } catch (\JsonException) {
-                    $decoded = ['message' => substr($res['body'], 0, 500)];
-                }
+            $wait = $res['headers']['retry-after'] ?? null;
+            if ($res['status'] !== 429 || $attempt >= $this->maxRetries) {
+                return $res;
             }
-            if ($res['status'] >= 200 && $res['status'] < 300) {
-                return $decoded;
-            }
-            $wait = null;
-            if ($res['status'] === 429 && isset($res['headers']['retry-after']) && is_numeric($res['headers']['retry-after'])) {
-                $wait = (float) $res['headers']['retry-after'];
-            }
-            if ($res['status'] === 429 && $attempt < $this->maxRetries) {
-                ($this->sleeper)(min($wait ?? 1.0, 60.0));
-                continue;
-            }
-            throw new IndravaException($res['status'], $decoded, $wait);
+            ($this->sleeper)(min(is_numeric($wait) ? (float) $wait : 1.0, 60.0));
         }
+    }
+
+    /** @param array{status: int, headers: array<string, string>, body: string} $res */
+    private function decode(array $res): mixed
+    {
+        $decoded = null;
+        if ($res['body'] !== '') {
+            try {
+                $decoded = json_decode($res['body'], true, 512, JSON_THROW_ON_ERROR);
+            } catch (\JsonException) {
+                $decoded = ['message' => substr($res['body'], 0, 500)];
+            }
+        }
+        if ($res['status'] >= 200 && $res['status'] < 300) {
+            return $decoded;
+        }
+        $wait = $res['headers']['retry-after'] ?? null;
+        throw new IndravaException($res['status'], $decoded, $res['status'] === 429 && is_numeric($wait) ? (float) $wait : null);
     }
 }
