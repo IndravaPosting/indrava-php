@@ -1689,6 +1689,12 @@ final class Channels
         return $this->client->call('channels.fieldOptions', $input, $options);
     }
 
+    /** List the choices of one live settings field (`GET /channels/{channelId}/options/{field}`) */
+    public function fieldOptionsOf(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('channels.fieldOptionsOf', $input, $options);
+    }
+
     /** List the choices of a live settings field, the form's values in the body (`POST /channels/{channelId}/options`) */
     public function fieldOptionsQuery(array $input = [], array $options = []): mixed
     {
@@ -2023,6 +2029,12 @@ final class Connections
     public function reconnect(array $input = [], array $options = []): mixed
     {
         return $this->client->call('connections.reconnect', $input, $options);
+    }
+
+    /** Stop using the workspace's own app for a platform (`DELETE /channels/own-app/{provider}`) */
+    public function removeClient(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('connections.removeClient', $input, $options);
     }
 
     /** Use the workspace's own app for a platform (`PUT /channels/own-app/{provider}`) */
@@ -3153,6 +3165,12 @@ final class Links
     public function create(array $input = [], array $options = []): mixed
     {
         return $this->client->call('links.create', $input, $options);
+    }
+
+    /** How to set up a custom short-link domain (`GET /links/domains/{host}/setup`) */
+    public function domainSetup(array $input = [], array $options = []): mixed
+    {
+        return $this->client->call('links.domainSetup', $input, $options);
     }
 
     /** List short links with their clicks, newest first (`GET /links`) */

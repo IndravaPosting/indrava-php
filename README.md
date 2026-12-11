@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 The PHP client for [Indrava](https://indrava.net), the social media scheduler. It covers every operation of the
-public API (686 of them, generated from [`openapi.json`](openapi.json)), needs only `ext-curl` and `ext-json`, and
+public API (689 of them, generated from [`openapi.json`](openapi.json)), needs only `ext-curl` and `ext-json`, and
 runs on PHP 8.1 and newer.
 
 ## Install
