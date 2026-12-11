@@ -12,7 +12,7 @@ final class Client
 {
     use Resources\Groups;
 
-    public const VERSION = '0.2.4';
+    public const VERSION = '0.2.5';
 
     private readonly string $apiKey;
     private readonly string $baseUrl;
@@ -281,7 +281,14 @@ final class Client
     {
         $same = static fn (mixed $a, string $b): bool => is_string($a) && $a !== ''
             && strtolower(preg_replace('/^@/', '', $a)) === strtolower(preg_replace('/^@/', '', $b));
+        // a broadcast channel fans out to partners: only "all+broadcast" or its own name sends there
         if ($word === 'all') {
+            return array_values(array_map(
+                static fn (array $c): string => $c['id'],
+                array_filter($channels, static fn (array $c): bool => empty($c['broadcast'])),
+            ));
+        }
+        if ($word === 'all+broadcast') {
             return array_map(static fn (array $c): string => $c['id'], $channels);
         }
         foreach ($channels as $c) {

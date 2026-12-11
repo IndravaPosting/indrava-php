@@ -171,12 +171,15 @@ final class ClientTest extends TestCase
         $chs = [
             ['id' => 'c1', 'name' => 'Crossly', 'provider' => 'instagram', 'handle' => 'crosslycommerce'],
             ['id' => 'c2', 'name' => 'Crossly', 'provider' => 'tiktok', 'handle' => null],
+            ['id' => 'c3', 'name' => 'Partners', 'provider' => 'discord-broadcast', 'broadcast' => true],
         ];
         $sets = [['name' => 'Launch', 'channelIds' => ['c2']]];
         $this->assertSame(['c1'], Client::matchChannels('@crosslycommerce', $chs, $sets));
         $this->assertSame(['c2'], Client::matchChannels('tiktok', $chs, $sets));
         $this->assertSame(['c2'], Client::matchChannels('launch', $chs, $sets));
         $this->assertSame(['c1', 'c2'], Client::matchChannels('all', $chs, $sets));
+        $this->assertSame(['c1', 'c2', 'c3'], Client::matchChannels('all+broadcast', $chs, $sets));
+        $this->assertSame(['c3'], Client::matchChannels('partners', $chs, $sets));
         $this->expectExceptionMessageMatches('/matches 2/');
         Client::matchChannels('crossly', $chs, $sets);
     }
